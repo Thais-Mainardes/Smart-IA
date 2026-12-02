@@ -28,7 +28,8 @@ def test_senha_errada(pagina, url):
 def test_busca_global(pagina, url):
     entrar(pagina, url)
     pagina.keyboard.press("Control+k")
-    pagina.keyboard.type("nexus")
+    expect(pagina.locator(".cmdk input")).to_be_focused()
+    pagina.fill(".cmdk input", "nexus")
     item = pagina.locator(".cmdk-item", has_text="Nexus Redes e Telecom")
     expect(item).to_be_visible()
     pagina.keyboard.press("Enter")

@@ -94,8 +94,8 @@
         document.body.classList.add("cmdk-aberto");
         campo.value = "";
         selecionado = 0;
+        campo.focus();
         consultar();
-        setTimeout(() => campo.focus(), 0);
     }
 
     function fecharBusca() {
