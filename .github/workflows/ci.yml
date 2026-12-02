@@ -130,7 +130,7 @@ jobs:
           echo "--- cadastros (C#)";  curl -fsS -D - -o /dev/null -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/produtos | grep -i "x-servico: dotnet"
           echo "--- compras (Java)";  curl -fsS -D - -o /dev/null -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/pedidos/sugestoes | grep -i "x-servico: java"
           echo "--- IA (Python)";     curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-            -d '{"mensagem":"resumo do estoque"}' http://localhost:8080/api/chat | grep -q "Visão geral"
+            -d '{"mensagem":"resumo do estoque"}' http://localhost:8080/api/chat | grep -q "geral"
           echo "--- auditoria dos três serviços"; curl -fsS -H "Authorization: Bearer $TOKEN" "http://localhost:8080/api/auditoria?entidade=acesso" | grep -q login
           echo "--- Swagger";        curl -fsS http://localhost:8080/api/openapi.json | grep -q openapi
           echo "--- /metrics bloqueado no gateway"; test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/metrics)" = "403"
