@@ -32,7 +32,7 @@ jobs:
           taxa = float(ET.parse("coverage.xml").getroot().get("line-rate")) * 100
           print(f"### Cobertura dos testes Python: {taxa:.1f}%")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cobertura-python
           path: ai/coverage.xml
