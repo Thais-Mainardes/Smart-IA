@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SmartStock.Cadastros", "src\SmartStock.Cadastros\SmartStock.Cadastros.csproj", "{F3491402-5BA4-4202-8CA7-850DD41B3508}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SmartStock.Cadastros.Tests", "tests\SmartStock.Cadastros.Tests\SmartStock.Cadastros.Tests.csproj", "{C4B7BC3D-2B6A-46EE-9302-47E3D941C861}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F3491402-5BA4-4202-8CA7-850DD41B3508}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3491402-5BA4-4202-8CA7-850DD41B3508}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3491402-5BA4-4202-8CA7-850DD41B3508}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3491402-5BA4-4202-8CA7-850DD41B3508}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4B7BC3D-2B6A-46EE-9302-47E3D941C861}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4B7BC3D-2B6A-46EE-9302-47E3D941C861}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4B7BC3D-2B6A-46EE-9302-47E3D941C861}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4B7BC3D-2B6A-46EE-9302-47E3D941C861}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

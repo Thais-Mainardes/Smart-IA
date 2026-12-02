@@ -1,0 +1,22 @@
+<!-- @dsCard group="Dados" height=150 width=1000 -->
+<div class="demo pad">
+  <section class="dashboard-cards">
+    <div class="dashboard-card"><div class="card-icon blue" aria-hidden="true">📦</div><div class="card-content"><span class="card-title">Produtos</span><strong>48</strong></div></div>
+    <div class="dashboard-card"><div class="card-icon green" aria-hidden="true">✓</div><div class="card-content"><span class="card-title">Itens em estoque</span><strong>1.240</strong></div></div>
+    <div class="dashboard-card"><div class="card-icon orange" aria-hidden="true">⚠</div><div class="card-content"><span class="card-title">Estoque baixo</span><strong>5</strong></div></div>
+    <div class="dashboard-card"><div class="card-icon purple" aria-hidden="true">↕</div><div class="card-content"><span class="card-title">Movimentações</span><strong>132</strong></div></div>
+  </section>
+</div>
+<style>
+  .demo { padding: 24px; background: var(--surface-card); }
+  .demo.pad { background: var(--surface-page); }
+  .demo .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .demo .row + .row { margin-top: 16px; }
+  .demo.stack { display: flex; flex-direction: column; gap: 12px; }
+  .demo.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .bars { display: flex; align-items: flex-end; gap: 28px; height: 220px; padding: 0 8px; border-bottom: 1px solid var(--border-default); }
+  .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; position: relative; }
+  .bar i { width: 100%; max-width: 72px; border-radius: 6px 6px 0 0; }
+  .bar span { position: absolute; bottom: -24px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .chart-card .chart-legend { margin-top: 36px; }
+</style>

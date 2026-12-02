@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacidade e LGPD | Smart Stock Manager</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/bundle.css">
+    <link rel="stylesheet" href="css/shell.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="dash-body">
+    <main class="privacy-page">
+        <a class="dash-brand privacy-brand" href="index.html"><span class="dash-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5L12 3.5l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16.5l8 4 8-4"/></svg></span><span class="dash-brand-text"><strong>Smart Stock</strong><small>Gestão de estoque</small></span></a>
+
+        <h1>Privacidade e proteção de dados</h1>
+        <p class="privacy-lead">Como o Smart Stock Manager trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+        <h2>Quem é responsável</h2>
+        <p>A empresa que usa o Smart Stock Manager é a <strong>controladora</strong> dos dados. Dúvidas e pedidos sobre dados pessoais vão para o encarregado (DPO) indicado pela empresa.</p>
+
+        <h2>Quais dados pessoais o sistema guarda</h2>
+        <ul>
+            <li><strong>Usuários:</strong> nome, e-mail, perfil de acesso, senha (guardada só como <em>hash</em>, nunca em texto), data do último acesso.</li>
+            <li><strong>Registros de uso (auditoria):</strong> o que cada usuário cadastrou ou alterou, data, hora e endereço IP.</li>
+            <li><strong>Conversas com o Smart AI:</strong> perguntas e respostas, visíveis só para quem as fez.</li>
+            <li><strong>Fornecedores:</strong> nome e contato comercial (telefone e e-mail) das pessoas de contato.</li>
+        </ul>
+
+        <h2>Para que e com qual base legal</h2>
+        <ul>
+            <li>Controlar o acesso ao sistema e a segurança da informação — <em>legítimo interesse</em> e <em>execução de contrato</em>.</li>
+            <li>Manter a trilha de auditoria das operações de estoque — <em>cumprimento de obrigação legal/regulatória</em> e <em>legítimo interesse</em>.</li>
+            <li>Falar com fornecedores sobre pedidos de compra — <em>execução de contrato</em>.</li>
+        </ul>
+        <p>Os dados não são vendidos nem usados para publicidade. Se a integração com a OpenAI estiver ligada, as perguntas ao Smart AI são enviadas a ela para gerar a resposta; sem essa integração, tudo é processado no próprio servidor da empresa.</p>
+
+        <h2>Por quanto tempo</h2>
+        <p>Dados de usuários ficam enquanto a conta existir. A auditoria segue o prazo definido pela empresa (configuração <code>AUDITORIA_RETENCAO_DIAS</code>). Quando alguém sai da empresa, o administrador pode <strong>anonimizar</strong> a conta: nome e e-mail são apagados e o histórico operacional é mantido sem identificar a pessoa.</p>
+
+        <h2>Seus direitos</h2>
+        <ul>
+            <li><strong>Acesso e portabilidade:</strong> em <a href="conta.html">Minha conta</a>, o botão "Baixar meus dados" gera um arquivo com seu cadastro, seus registros de auditoria e suas conversas com o Smart AI.</li>
+            <li><strong>Correção:</strong> peça ao administrador do sistema.</li>
+            <li><strong>Eliminação/anonimização:</strong> peça ao administrador ou ao encarregado da empresa.</li>
+        </ul>
+
+        <h2>Segurança</h2>
+        <p>Senhas fortes obrigatórias, bloqueio após tentativas erradas, sessões que expiram, troca de senha no primeiro acesso, conexão protegida por cabeçalhos de segurança, backups diários e registro de todas as alterações.</p>
+
+        <p class="privacy-back"><a href="login.html">← Voltar</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!-- @dsCard group="Sobreposições" height=600 -->
+<div style="position:relative;height:580px;transform:translateZ(0)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><h2 id="m-title">Nova movimentação</h2><span>Registre uma entrada ou saída de estoque.</span></div>
+        <button type="button" class="close-button" aria-label="Fechar">×</button>
+      </div>
+      <form class="form" onsubmit="return false">
+        <div class="field"><label for="m-product">Produto</label><select id="m-product"><option>Selecione um produto</option><option>Teclado mecânico</option></select></div>
+        <div class="field"><label for="m-type">Tipo</label><select id="m-type"><option>Entrada</option><option>Saída</option></select></div>
+        <div class="field"><label for="m-qty">Quantidade</label><input id="m-qty" type="number" placeholder="0"></div>
+        <div class="modal-footer"><button type="button" class="btn-secondary">Cancelar</button><button type="submit">Registrar movimentação</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+<style>
+  .demo { padding: 24px; background: var(--surface-card); }
+  .demo.pad { background: var(--surface-page); }
+  .demo .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .demo .row + .row { margin-top: 16px; }
+  .demo.stack { display: flex; flex-direction: column; gap: 12px; }
+  .demo.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .bars { display: flex; align-items: flex-end; gap: 28px; height: 220px; padding: 0 8px; border-bottom: 1px solid var(--border-default); }
+  .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; position: relative; }
+  .bar i { width: 100%; max-width: 72px; border-radius: 6px 6px 0 0; }
+  .bar span { position: absolute; bottom: -24px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .chart-card .chart-legend { margin-top: 36px; }
+</style>

@@ -1,0 +1,102 @@
+/* =========================================================
+   Smart Stock Manager — paleta do sistema
+   Cores dos temas claro e escuro e a ligação com os tokens do
+   design system. O desenho das telas (menu lateral, títulos,
+   tabelas, botões) fica em layout.css.
+
+   PARA MUDAR AS CORES: altere só as variáveis --dash-* abaixo
+   (um bloco para o tema claro e outro para o escuro).
+   ========================================================= */
+
+:root, [data-theme="light"] {
+    --dash-bg: #ffffff;              /* fundo do conteúdo */
+    --dash-sidebar: #f7f8fa;         /* menu lateral */
+    --dash-hover: #f1f3f6;           /* linha/opção com o mouse em cima */
+    --dash-panel: #ffffff;
+    --dash-panel-border: #e5e7eb;
+    --dash-panel-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --dash-grid-line: #f0f1f4;
+    --dash-text: #111827;
+    --dash-muted: #6b7280;
+    --dash-accent: #2563eb;          /* destaque: marca, item ativo, links */
+    --dash-accent-soft: #eef3ff;
+    --dash-kpi-highlight: #111827;
+    --dash-action: #2563eb;          /* botões primários */
+    --dash-action-hover: #1d4ed8;
+    --dash-series-1: #1d6fe0;        /* série principal (Entradas, barras) */
+    --dash-series-2: #0b3d91;        /* série secundária (Saídas) */
+    --dash-series-light: #9cc5f4;    /* fim dos degradês, saldo acumulado */
+    --dash-area: rgba(29, 111, 224, 0.18);
+    --dash-status-normal: #9cc5f4;
+    --dash-status-warning: #3b82f6;
+    --dash-status-low: #0b3d91;
+    --dash-title-bar: #1d4ed8;        /* faixa de título dos painéis */
+    --dash-title-text: #ffffff;
+    --dash-cell-down: #f9c4c4;        /* matriz: queda */
+    --dash-cell-up: #c2dbf7;          /* matriz: alta até 100% */
+    --dash-cell-spike: #fbe38e;       /* matriz: alta acima de 100% */
+    --dash-cell-text: #0f172a;
+    --dash-down-text: #d0353f;        /* matriz: queda */
+    --dash-up-text: #1d6fe0;          /* matriz: alta até 100% */
+    --dash-spike-text: #b45309;       /* matriz: alta acima de 100% */
+    --dash-positive: #15803d;
+    --dash-negative: #c2410c;
+}
+
+[data-theme="dark"] {
+    --dash-bg: #0a1022;
+    --dash-sidebar: #0d1530;
+    --dash-hover: #141e3d;
+    --dash-panel: #121a36;
+    --dash-panel-border: #1e2a4f;
+    --dash-panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --dash-grid-line: #1a2547;
+    --dash-text: #e8edf8;
+    --dash-muted: #8f9bbd;
+    --dash-accent: #a855f7;
+    --dash-accent-soft: #2a1d4f;
+    --dash-kpi-highlight: #c084fc;
+    --dash-action: #2563eb;
+    --dash-action-hover: #1d4ed8;
+    --dash-series-1: #3b82f6;
+    --dash-series-2: #a855f7;
+    --dash-series-light: #93c5fd;
+    --dash-area: rgba(59, 130, 246, 0.22);
+    --dash-status-normal: #60a5fa;
+    --dash-status-warning: #2563eb;
+    --dash-status-low: #d946ef;
+    --dash-title-bar: linear-gradient(90deg, #1e3a8a, #4c1d95);
+    --dash-title-text: #ffffff;
+    --dash-cell-down: rgba(244, 63, 94, 0.30);
+    --dash-cell-up: rgba(59, 130, 246, 0.30);
+    --dash-cell-spike: rgba(250, 204, 21, 0.34);
+    --dash-cell-text: #e8edf8;
+    --dash-down-text: #fb7185;
+    --dash-up-text: #60a5fa;
+    --dash-spike-text: #facc15;
+    --dash-positive: #4ade80;
+    --dash-negative: #fb923c;
+}
+
+
+/* ---------- Componentes do design system na paleta do painel ---------- */
+
+.dash-body {
+    --surface-page: var(--dash-bg);
+    --surface-card: var(--dash-panel);
+    --surface-muted: var(--dash-grid-line);
+    --border-default: var(--dash-panel-border);
+    --text-primary: var(--dash-text);
+    --text-body: var(--dash-text);
+    --text-secondary: var(--dash-muted);
+    --text-link: var(--dash-series-1);
+    --action-primary: var(--dash-action);
+    --action-primary-hover: var(--dash-action-hover);
+    --focus-ring: var(--dash-accent);
+    --shadow-card: var(--dash-panel-shadow);
+    --shadow-card-soft: var(--dash-panel-shadow);
+}
+
+/* ---------- Utilitário ---------- */
+
+[hidden] { display: none !important; }

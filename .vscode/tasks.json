@@ -1,0 +1,88 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Smart Stock: iniciar (um clique)",
+            "type": "shell",
+            "command": "./iniciar.sh",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "windows": {
+                "command": ".\\INICIAR.bat"
+            }
+        },
+        {
+            "label": "Smart Stock: serviço de compras (Java)",
+            "type": "shell",
+            "command": "mvn spring-boot:run",
+            "options": {
+                "cwd": "${workspaceFolder}/services/compras-java",
+                "env": {
+                    "DB_PATH": "${workspaceFolder}/ai/data/smart_stock.db"
+                }
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Smart Stock: serviço de cadastros (C#)",
+            "type": "shell",
+            "command": "dotnet run --project src/SmartStock.Cadastros",
+            "options": {
+                "cwd": "${workspaceFolder}/services/cadastros-dotnet",
+                "env": {
+                    "DB_PATH": "${workspaceFolder}/ai/data/smart_stock.db"
+                }
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Smart Stock: todos os microsserviços (Docker)",
+            "type": "shell",
+            "command": "docker compose up --build",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Smart Stock: rodar testes da IA",
+            "type": "shell",
+            "command": "python -m pytest",
+            "options": {
+                "cwd": "${workspaceFolder}/ai"
+            },
+            "problemMatcher": [],
+            "group": "test"
+        },
+        {
+            "label": "Smart Stock: testes do Java",
+            "type": "shell",
+            "command": "mvn test",
+            "options": {
+                "cwd": "${workspaceFolder}/services/compras-java"
+            },
+            "problemMatcher": [],
+            "group": "test"
+        },
+        {
+            "label": "Smart Stock: testes do C#",
+            "type": "shell",
+            "command": "dotnet test",
+            "options": {
+                "cwd": "${workspaceFolder}/services/cadastros-dotnet"
+            },
+            "problemMatcher": [],
+            "group": "test"
+        }
+    ]
+}

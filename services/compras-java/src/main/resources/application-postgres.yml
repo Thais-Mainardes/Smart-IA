@@ -1,0 +1,15 @@
+# Perfil PostgreSQL (produção): SPRING_PROFILES_ACTIVE=postgres
+# As tabelas são criadas pelas migrations do serviço Python.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:smartstock}
+    username: ${POSTGRES_USER:smartstock}
+    password: ${POSTGRES_PASSWORD:smartstock}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-init-sql: SELECT 1
+
+smartstock:
+  datas-como-texto: false

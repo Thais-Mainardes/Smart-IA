@@ -1,0 +1,185 @@
+/* Smart Stock Manager — generated from tokens.json */
+
+:root, [data-theme="light"] {
+  --surface-page: var(--bg-page);
+  --surface-card: var(--white);
+  --surface-muted: var(--gray-50);
+  --surface-sidebar: var(--gray-900);
+  --surface-sidebar-hover: var(--gray-800);
+  --border-default: var(--gray-200);
+  --border-input: var(--gray-450);
+  --border-sidebar: var(--gray-700);
+  --text-primary: var(--gray-900);
+  --text-body: var(--gray-800);
+  --text-secondary: var(--gray-550);
+  --text-sidebar: var(--gray-300);
+  --text-sidebar-muted: var(--gray-400);
+  --text-on-action: var(--white);
+  --text-link: var(--blue-600);
+  --action-primary: var(--blue-600);
+  --action-primary-hover: var(--blue-700);
+  --action-secondary-bg: var(--blue-50);
+  --action-secondary-bg-hover: var(--blue-100);
+  --action-secondary-text: var(--blue-700);
+  --danger-bg: var(--red-100);
+  --danger-bg-hover: var(--red-200);
+  --danger-text: var(--red-700);
+  --status-normal-bg: var(--green-100);
+  --status-normal-text: var(--green-800);
+  --status-warning-bg: var(--amber-100);
+  --status-warning-text: var(--amber-800);
+  --status-low-bg: var(--red-100);
+  --status-low-text: var(--red-800);
+  --tile-blue-bg: var(--blue-100);
+  --tile-blue-fg: var(--blue-600);
+  --tile-green-bg: var(--green-100);
+  --tile-green-fg: var(--green-600);
+  --tile-orange-bg: var(--orange-100);
+  --tile-orange-fg: var(--orange-600);
+  --tile-violet-bg: var(--violet-100);
+  --tile-violet-fg: var(--violet-600);
+  --chart-primary: var(--blue-600);
+  --chart-normal: var(--green-500);
+  --chart-warning: var(--amber-500);
+  --chart-low: var(--red-500);
+  --focus-ring: var(--blue-600);
+  --overlay: rgba(15, 23, 42, 0.55);
+  --bg-page: #f5f6f8;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-450: #868e9a;
+  --gray-500: #6b7280;
+  --gray-550: #636b78;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-400: #60a5fa;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --green-100: #dcfce7;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-800: #166534;
+  --amber-100: #fef3c7;
+  --amber-500: #f59e0b;
+  --amber-800: #92400e;
+  --orange-100: #ffedd5;
+  --orange-600: #ea580c;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --violet-100: #ede9fe;
+  --violet-600: #7c3aed;
+  --shadow-card: 0 3px 12px rgba(0, 0, 0, 0.05);
+  --shadow-card-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-login: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.15);
+  --shadow-button-hover: 0 4px 10px rgba(37, 99, 235, 0.25);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="dark"] {
+  --surface-page: #0b1220;
+  --surface-card: #111827;
+  --surface-muted: #1f2937;
+  --surface-sidebar: #030712;
+  --surface-sidebar-hover: #111827;
+  --border-default: #374151;
+  --border-input: var(--gray-500);
+  --border-sidebar: #1f2937;
+  --text-primary: #f9fafb;
+  --text-body: #e5e7eb;
+  --text-secondary: var(--gray-400);
+  --text-sidebar: var(--gray-300);
+  --text-sidebar-muted: var(--gray-400);
+  --text-on-action: var(--white);
+  --text-link: var(--blue-400);
+  --action-primary: var(--blue-600);
+  --action-primary-hover: var(--blue-700);
+  --action-secondary-bg: #1e3a5f;
+  --action-secondary-bg-hover: #1e40af;
+  --action-secondary-text: #bfdbfe;
+  --danger-bg: #3f1d1d;
+  --danger-bg-hover: #7f1d1d;
+  --danger-text: #fca5a5;
+  --status-normal-bg: #0f2e1d;
+  --status-normal-text: #86efac;
+  --status-warning-bg: #3a2a0a;
+  --status-warning-text: #fcd34d;
+  --status-low-bg: #3f1d1d;
+  --status-low-text: #fca5a5;
+  --tile-blue-bg: #1e3a5f;
+  --tile-blue-fg: #93c5fd;
+  --tile-green-bg: #0f2e1d;
+  --tile-green-fg: #86efac;
+  --tile-orange-bg: #3b1f0b;
+  --tile-orange-fg: #fdba74;
+  --tile-violet-bg: #2e1065;
+  --tile-violet-fg: #c4b5fd;
+  --chart-primary: var(--blue-400);
+  --chart-normal: var(--green-500);
+  --chart-warning: var(--amber-500);
+  --chart-low: var(--red-500);
+  --focus-ring: var(--blue-400);
+  --overlay: rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 3px 12px rgba(0, 0, 0, 0.4);
+  --shadow-card-soft: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-login: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+:root {
+  --space-5: 5px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-15: 15px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-25: 25px;
+  --space-30: 30px;
+  --space-35: 35px;
+  --radius-6: 6px;
+  --radius-7: 7px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-pill: 20px;
+  --radius-round: 50%;
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 70px;
+  --topbar-height: 80px;
+  --modal-max-width: 500px;
+  --login-max-width: 400px;
+  --chart-height: 320px;
+  --control-height: 42px;
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.stock-value { font-family: var(--font-sans); font-size: 42px; line-height: 48px; font-weight: 700; letter-spacing: -0.5px; }
+.stat-value { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.25px; }
+.page-title { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 700; }
+.page-heading { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 700; }
+.section-title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 700; }
+.card-title { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 700; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.button { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.table-head { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; }
+.small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.badge { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 600; }
+.code { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }

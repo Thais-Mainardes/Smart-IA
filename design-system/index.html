@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Stock Manager — Design System</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+body { background: var(--surface-page); }
+.doc { display: grid; grid-template-columns: 220px minmax(0,1fr); min-height: 100vh; }
+.doc-nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 28px 20px; border-right: 1px solid var(--border-default); background: var(--surface-card); }
+.doc-nav strong { display:block; font-size: 15px; color: var(--text-primary); }
+.doc-nav small { display:block; margin: 4px 0 20px; color: var(--text-secondary); font-size: 12px; }
+.doc-nav h4 { margin: 18px 0 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+.doc-nav a { display:block; padding: 5px 8px; border-radius: 6px; color: var(--text-body); text-decoration: none; font-size: 13px; }
+.doc-nav a:hover { background: var(--surface-muted); }
+.doc-nav .theme { width: 100%; margin-top: 8px; }
+.doc-main { padding: 32px 40px 80px; max-width: 1120px; }
+.cover-wrap { border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; margin-bottom: 40px; }
+.doc-main > section { margin-bottom: 56px; }
+.doc-main h2.h { font-size: 22px; line-height: 28px; color: var(--text-primary); padding-bottom: 10px; border-bottom: 1px solid var(--border-default); margin-bottom: 20px; }
+.comp h3 { font-size: 18px; color: var(--text-primary); }
+.comp .lead { margin: 4px 0 14px; color: var(--text-secondary); font-size: 13px; }
+.stage { border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
+.comp { margin-bottom: 36px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 12px; }
+.sw { display:flex; flex-direction:column; gap:4px; padding:10px; background: var(--surface-card); border:1px solid var(--border-default); border-radius:10px; }
+.sw i { height:44px; border-radius:6px; border:1px solid var(--border-default); }
+.sw b { font-size:13px; color: var(--text-primary); }
+.sw small { font-size:11px; line-height:15px; color: var(--text-secondary); }
+.ts { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:12px 0; border-bottom:1px solid var(--border-default); color: var(--text-primary); }
+code { font-family: var(--font-mono); font-size:12px; color: var(--text-secondary); }
+.spc { display:flex; align-items:center; gap:14px; margin:6px 0; } .spc i { height:14px; background: var(--action-primary); border-radius:3px; }
+.row3 { display:flex; flex-wrap:wrap; gap:20px; }
+.rad, .shd { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+.rad i { width:72px; height:72px; background: var(--tile-blue-bg); border:2px solid var(--action-primary); }
+.shd i { width:120px; height:72px; background: var(--surface-card); border-radius:10px; }
+.comp .modal { position:absolute; }
+
+  .demo { padding: 24px; background: var(--surface-card); }
+  .demo.pad { background: var(--surface-page); }
+  .demo .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .demo .row + .row { margin-top: 16px; }
+  .demo.stack { display: flex; flex-direction: column; gap: 12px; }
+  .demo.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .bars { display: flex; align-items: flex-end; gap: 28px; height: 220px; padding: 0 8px; border-bottom: 1px solid var(--border-default); }
+  .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; position: relative; }
+  .bar i { width: 100%; max-width: 72px; border-radius: 6px 6px 0 0; }
+  .bar span { position: absolute; bottom: -24px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .chart-card .chart-legend { margin-top: 36px; }
+
+
+  
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--surface-page); font-family: var(--font-sans); }
+  .art { position: absolute; left: 480px; top: 0; }
+  .ink { fill: var(--text-primary); }
+  .brand { fill: var(--action-primary); }
+  .tint { fill: var(--tile-blue-bg); }
+  .ok { fill: var(--chart-normal); }
+  .low { fill: var(--chart-low); }
+  .r10 { rx: var(--radius-10); }
+  .r12 { rx: var(--radius-12); }
+  .name { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name h1 { margin: 0; font-size: 64px; line-height: 0.95; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; }
+  .name p { margin: 14px 0 0; font-size: 14px; color: var(--text-secondary); }
+
+@media (max-width: 900px) { .doc { grid-template-columns: 1fr; } .doc-nav { position: static; height:auto; } }
+</style>
+</head>
+<body>
+<div class="doc">
+<nav class="doc-nav" aria-label="Documentação">
+  <strong>Smart Stock Manager</strong><small>Design System · v2</small>
+  <button class="btn-secondary theme" type="button" id="theme">Tema escuro</button>
+  <h4>Fundamentos</h4><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#espacamento">Espaçamento e raios</a>
+  <h4>Componentes</h4><a href="#Button">Button</a><a href="#Badge">Badge</a><a href="#Alert">Alert</a><a href="#StatCard">StatCard</a><a href="#DataTable">DataTable</a><a href="#ChartCard">ChartCard</a><a href="#ProductSummary">ProductSummary</a><a href="#FormField">FormField</a><a href="#Sidebar">Sidebar</a><a href="#Topbar">Topbar</a><a href="#Modal">Modal</a><a href="#LoginCard">LoginCard</a>
+</nav>
+<main class="doc-main">
+<div class="cover-wrap"><div class="cover">
+  <svg class="art" viewBox="0 0 480 288" width="480" height="288" aria-hidden="true">
+    <!-- 
+      blocks: text-primary slab 96x288 (the sidebar), action-primary 2x2 tile 112x112, tile-blue-bg tiles 46x46, chart-normal + chart-low badge pills 112x20 / 46x20
+      arrangement: one tall dark slab on the left edge with a modular tile grid beside it, like the app shell (sidebar + stat cards)
+      pattern: geometric, modular, dense UI -> tiles cut by radius-10 / radius-12, one merged 2x2 like the primary block; "a dashboard of cards" is how the README describes the product
+      scales: tile 46px (card-icon), gap space-20 (pitch 66), radii radius-10, radius-12, radius-pill (20px -> half the pill height)
+    -->
+    <rect class="ink" x="0" y="0" width="96" height="288"/>
+    <rect class="brand r12" x="126" y="24" width="112" height="112"/>
+    <rect class="tint r10" x="258" y="24" width="46" height="46"/>
+    <rect class="tint r10" x="324" y="24" width="46" height="46"/>
+    <rect class="tint r10" x="390" y="24" width="46" height="46"/>
+    <rect class="tint r10" x="258" y="90" width="46" height="46"/>
+    <rect class="tint r10" x="324" y="90" width="112" height="46"/>
+    <rect class="tint r10" x="126" y="156" width="46" height="46"/>
+    <rect class="tint r10" x="192" y="156" width="112" height="46"/>
+    <rect class="tint r10" x="390" y="156" width="46" height="46"/>
+    <rect class="tint r10" x="126" y="222" width="112" height="46"/>
+    <rect class="ok" x="258" y="235" width="112" height="20" rx="10"/>
+    <rect class="low" x="390" y="235" width="46" height="20" rx="10"/>
+  </svg>
+  <div class="name">
+    <h1>Smart Stock<br>Manager</h1>
+    <p>Controle de estoque, produtos, fornecedores e movimentações.</p>
+  </div>
+</div></div>
+<section id="cores"><h2 class="h">Cores semânticas</h2><div class="grid"><div class="sw"><i style="background:var(--surface-page)"></i><b>surface-page</b><small>Fundo da página, atrás de todas as telas.</small></div><div class="sw"><i style="background:var(--surface-card)"></i><b>surface-card</b><small>Cards, tabelas, topbar, modal e card de login.</small></div><div class="sw"><i style="background:var(--surface-muted)"></i><b>surface-muted</b><small>Cabeçalho de tabela, hover de linha, áreas de apoio dentro de cards.</small></div><div class="sw"><i style="background:var(--surface-sidebar)"></i><b>surface-sidebar</b><small>Fundo da barra lateral.</small></div><div class="sw"><i style="background:var(--surface-sidebar-hover)"></i><b>surface-sidebar-hover</b><small>Item da barra lateral com hover.</small></div><div class="sw"><i style="background:var(--border-default)"></i><b>border-default</b><small>Bordas finas decorativas: cards, tabelas, divisórias de linha, topbar.</small></div><div class="sw"><i style="background:var(--border-input)"></i><b>border-input</b><small>Borda de inputs e selects; 3,3:1 sobre surface-card no claro e 3,7:1 no escuro (mínimo WCAG para controles).</small></div><div class="sw"><i style="background:var(--border-sidebar)"></i><b>border-sidebar</b><small>Divisórias dentro da barra lateral.</small></div><div class="sw"><i style="background:var(--text-primary)"></i><b>text-primary</b><small>Títulos, números grandes e texto de destaque sobre surface-card e surface-page.</small></div><div class="sw"><i style="background:var(--text-body)"></i><b>text-body</b><small>Texto corrido e células de tabela sobre surface-card, surface-muted e surface-page.</small></div><div class="sw"><i style="background:var(--text-secondary)"></i><b>text-secondary</b><small>Subtítulos, legendas, breadcrumb, títulos de cards e cabeçalhos de tabela sobre surface-card, surface-muted e surface-page (≥4,9:1 no claro, ≥5,7:1 no escuro).</small></div><div class="sw"><i style="background:var(--text-sidebar)"></i><b>text-sidebar</b><small>Itens inativos da barra lateral sobre surface-sidebar (12:1).</small></div><div class="sw"><i style="background:var(--text-sidebar-muted)"></i><b>text-sidebar-muted</b><small>Subtítulo e rodapé da barra lateral sobre surface-sidebar (7:1).</small></div><div class="sw"><i style="background:var(--text-on-action)"></i><b>text-on-action</b><small>Texto e ícones sobre action-primary e sobre o item ativo da barra lateral (5,2:1).</small></div><div class="sw"><i style="background:var(--text-link)"></i><b>text-link</b><small>Links (nome do produto na tabela, voltar) sobre surface-card e surface-page.</small></div><div class="sw"><i style="background:var(--action-primary)"></i><b>action-primary</b><small>Botão primário, item ativo da barra lateral, avatar, barras de gráfico.</small></div><div class="sw"><i style="background:var(--action-primary-hover)"></i><b>action-primary-hover</b><small>Hover do botão primário.</small></div><div class="sw"><i style="background:var(--action-secondary-bg)"></i><b>action-secondary-bg</b><small>Fundo do botão Editar e do botão secundário.</small></div><div class="sw"><i style="background:var(--action-secondary-bg-hover)"></i><b>action-secondary-bg-hover</b><small>Hover do botão Editar / secundário.</small></div><div class="sw"><i style="background:var(--action-secondary-text)"></i><b>action-secondary-text</b><small>Texto do botão Editar / secundário sobre action-secondary-bg (6,2:1 claro, 8,1:1 escuro).</small></div><div class="sw"><i style="background:var(--danger-bg)"></i><b>danger-bg</b><small>Fundo do botão Excluir.</small></div><div class="sw"><i style="background:var(--danger-bg-hover)"></i><b>danger-bg-hover</b><small>Hover do botão Excluir.</small></div><div class="sw"><i style="background:var(--danger-text)"></i><b>danger-text</b><small>Texto do botão Excluir e mensagens de erro de formulário sobre danger-bg e surface-card (5,3:1 claro, 7,9:1 escuro).</small></div><div class="sw"><i style="background:var(--status-normal-bg)"></i><b>status-normal-bg</b><small>Badge Normal, badge Entrada, alerta Estoque saudável.</small></div><div class="sw"><i style="background:var(--status-normal-text)"></i><b>status-normal-text</b><small>Texto sobre status-normal-bg (6,5:1 / 10,5:1).</small></div><div class="sw"><i style="background:var(--status-warning-bg)"></i><b>status-warning-bg</b><small>Badge e alerta Atenção.</small></div><div class="sw"><i style="background:var(--status-warning-text)"></i><b>status-warning-text</b><small>Texto sobre status-warning-bg (6,4:1 / 9,6:1).</small></div><div class="sw"><i style="background:var(--status-low-bg)"></i><b>status-low-bg</b><small>Badge Estoque baixo, badge Saída, alerta Estoque baixo.</small></div><div class="sw"><i style="background:var(--status-low-text)"></i><b>status-low-text</b><small>Texto sobre status-low-bg (6,8:1 / 7,9:1).</small></div><div class="sw"><i style="background:var(--tile-blue-bg)"></i><b>tile-blue-bg</b><small>Ícone do StatCard Produtos.</small></div><div class="sw"><i style="background:var(--tile-blue-fg)"></i><b>tile-blue-fg</b><small>Glifo sobre tile-blue-bg.</small></div><div class="sw"><i style="background:var(--tile-green-bg)"></i><b>tile-green-bg</b><small>Ícone do StatCard Itens em estoque.</small></div><div class="sw"><i style="background:var(--tile-green-fg)"></i><b>tile-green-fg</b><small>Glifo sobre tile-green-bg (3:1 claro, só ícone).</small></div><div class="sw"><i style="background:var(--tile-orange-bg)"></i><b>tile-orange-bg</b><small>Ícone do StatCard Estoque baixo.</small></div><div class="sw"><i style="background:var(--tile-orange-fg)"></i><b>tile-orange-fg</b><small>Glifo sobre tile-orange-bg (3,1:1 claro, só ícone).</small></div><div class="sw"><i style="background:var(--tile-violet-bg)"></i><b>tile-violet-bg</b><small>Ícone do StatCard Movimentações.</small></div><div class="sw"><i style="background:var(--tile-violet-fg)"></i><b>tile-violet-fg</b><small>Glifo sobre tile-violet-bg.</small></div><div class="sw"><i style="background:var(--chart-primary)"></i><b>chart-primary</b><small>Série única dos gráficos de barra.</small></div><div class="sw"><i style="background:var(--chart-normal)"></i><b>chart-normal</b><small>Gráfico: Normal e Entradas.</small></div><div class="sw"><i style="background:var(--chart-warning)"></i><b>chart-warning</b><small>Gráfico: Atenção.</small></div><div class="sw"><i style="background:var(--chart-low)"></i><b>chart-low</b><small>Gráfico: Estoque baixo e Saídas.</small></div><div class="sw"><i style="background:var(--focus-ring)"></i><b>focus-ring</b><small>Contorno de foco de teclado (2px sólido, 2px de afastamento) em botões, links e campos; ≥5:1 em todas as superfícies.</small></div><div class="sw"><i style="background:var(--overlay)"></i><b>overlay</b><small>Véu atrás de um modal aberto.</small></div></div>
+<h2 class="h" style="margin-top:36px">Paleta</h2><div class="grid"><div class="sw"><i style="background:var(--bg-page)"></i><b>bg-page</b><small>Paleta · fundo de página original do app.</small></div><div class="sw"><i style="background:var(--white)"></i><b>white</b><small>Paleta · branco.</small></div><div class="sw"><i style="background:var(--gray-50)"></i><b>gray-50</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--gray-200)"></i><b>gray-200</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--gray-300)"></i><b>gray-300</b><small>Paleta · borda de input original (1,5:1 — substituída por border-input).</small></div><div class="sw"><i style="background:var(--gray-400)"></i><b>gray-400</b><small>Paleta · use só sobre fundos escuros; sobre branco lê 2,5:1.</small></div><div class="sw"><i style="background:var(--gray-450)"></i><b>gray-450</b><small>Paleta · acréscimo de acessibilidade para border-input (3,3:1 sobre branco).</small></div><div class="sw"><i style="background:var(--gray-500)"></i><b>gray-500</b><small>Paleta · texto secundário original (4,47:1 sobre bg-page).</small></div><div class="sw"><i style="background:var(--gray-550)"></i><b>gray-550</b><small>Paleta · acréscimo de acessibilidade para text-secondary (5:1 sobre bg-page).</small></div><div class="sw"><i style="background:var(--gray-600)"></i><b>gray-600</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--gray-700)"></i><b>gray-700</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--gray-800)"></i><b>gray-800</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--gray-900)"></i><b>gray-900</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--blue-50)"></i><b>blue-50</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--blue-100)"></i><b>blue-100</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--blue-400)"></i><b>blue-400</b><small>Paleta · azul para links e foco no tema escuro.</small></div><div class="sw"><i style="background:var(--blue-600)"></i><b>blue-600</b><small>Paleta · o azul da marca.</small></div><div class="sw"><i style="background:var(--blue-700)"></i><b>blue-700</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--green-100)"></i><b>green-100</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--green-500)"></i><b>green-500</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--green-600)"></i><b>green-600</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--green-800)"></i><b>green-800</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--amber-100)"></i><b>amber-100</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--amber-500)"></i><b>amber-500</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--amber-800)"></i><b>amber-800</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--orange-100)"></i><b>orange-100</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--orange-600)"></i><b>orange-600</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--red-100)"></i><b>red-100</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--red-200)"></i><b>red-200</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--red-500)"></i><b>red-500</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--red-600)"></i><b>red-600</b><small>Paleta · texto Excluir original (3,95:1 — substituído por danger-text).</small></div><div class="sw"><i style="background:var(--red-700)"></i><b>red-700</b><small>Paleta · acréscimo de acessibilidade para danger-text (5,3:1 sobre red-100).</small></div><div class="sw"><i style="background:var(--red-800)"></i><b>red-800</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--violet-100)"></i><b>violet-100</b><small>Paleta.</small></div><div class="sw"><i style="background:var(--violet-600)"></i><b>violet-600</b><small>Paleta.</small></div></div></section>
+<section id="tipografia"><h2 class="h">Tipografia</h2><div class="ts"><span class="stock-value">128</span><code>stock-value · 42px/48px · 700</code></div><div class="ts"><span class="stat-value">1.240</span><code>stat-value · 28px/34px · 700</code></div><div class="ts"><span class="page-title">Dashboard</span><code>page-title · 24px/30px · 700</code></div><div class="ts"><span class="page-heading">Visão geral do estoque</span><code>page-heading · 22px/28px · 700</code></div><div class="ts"><span class="section-title">Produtos</span><code>section-title · 20px/26px · 700</code></div><div class="ts"><span class="card-title">Estoque por produto</span><code>card-title · 16px/22px · 700</code></div><div class="ts"><span class="body">Teclado mecânico</span><code>body · 14px/20px · 400</code></div><div class="ts"><span class="button">+ Nova movimentação</span><code>button · 14px/20px · 600</code></div><div class="ts"><span class="label">Quantidade</span><code>label · 13px/18px · 600</code></div><div class="ts"><span class="caption">Acompanhe os principais indicadores do seu estoque.</span><code>caption · 13px/18px · 400</code></div><div class="ts"><span class="table-head">PRODUTO</span><code>table-head · 12px/16px · 700</code></div><div class="ts"><span class="small">Administrador</span><code>small · 12px/16px · 400</code></div><div class="ts"><span class="badge">Estoque baixo</span><code>badge · 11px/14px · 600</code></div><div class="ts"><span class="code">SKU-00128</span><code>code · 13px/18px · 400</code></div></section>
+<section id="espacamento"><h2 class="h">Espaçamento</h2><div class="spc"><i style="width:var(--space-5)"></i><code>space-5 · 5px</code></div><div class="spc"><i style="width:var(--space-8)"></i><code>space-8 · 8px</code></div><div class="spc"><i style="width:var(--space-10)"></i><code>space-10 · 10px</code></div><div class="spc"><i style="width:var(--space-12)"></i><code>space-12 · 12px</code></div><div class="spc"><i style="width:var(--space-15)"></i><code>space-15 · 15px</code></div><div class="spc"><i style="width:var(--space-18)"></i><code>space-18 · 18px</code></div><div class="spc"><i style="width:var(--space-20)"></i><code>space-20 · 20px</code></div><div class="spc"><i style="width:var(--space-22)"></i><code>space-22 · 22px</code></div><div class="spc"><i style="width:var(--space-24)"></i><code>space-24 · 24px</code></div><div class="spc"><i style="width:var(--space-25)"></i><code>space-25 · 25px</code></div><div class="spc"><i style="width:var(--space-30)"></i><code>space-30 · 30px</code></div><div class="spc"><i style="width:var(--space-35)"></i><code>space-35 · 35px</code></div>
+<h2 class="h" style="margin-top:36px">Raios</h2><div class="row3"><div class="rad"><i style="border-radius:var(--radius-6)"></i><code>radius-6<br>6px</code></div><div class="rad"><i style="border-radius:var(--radius-7)"></i><code>radius-7<br>7px</code></div><div class="rad"><i style="border-radius:var(--radius-8)"></i><code>radius-8<br>8px</code></div><div class="rad"><i style="border-radius:var(--radius-10)"></i><code>radius-10<br>10px</code></div><div class="rad"><i style="border-radius:var(--radius-12)"></i><code>radius-12<br>12px</code></div><div class="rad"><i style="border-radius:var(--radius-14)"></i><code>radius-14<br>14px</code></div><div class="rad"><i style="border-radius:var(--radius-pill)"></i><code>radius-pill<br>20px</code></div><div class="rad"><i style="border-radius:var(--radius-round)"></i><code>radius-round<br>50%</code></div></div>
+<h2 class="h" style="margin-top:36px">Sombras</h2><div class="row3" style="padding:16px"><div class="shd"><i style="box-shadow:var(--shadow-card)"></i><code>shadow-card</code></div><div class="shd"><i style="box-shadow:var(--shadow-card-soft)"></i><code>shadow-card-soft</code></div><div class="shd"><i style="box-shadow:var(--shadow-login)"></i><code>shadow-login</code></div><div class="shd"><i style="box-shadow:var(--shadow-modal)"></i><code>shadow-modal</code></div><div class="shd"><i style="box-shadow:var(--shadow-button-hover)"></i><code>shadow-button-hover</code></div><div class="shd"><i style="box-shadow:var(--shadow-focus)"></i><code>shadow-focus</code></div></div></section>
+<section><h2 class="h">Componentes</h2><section class="comp" id="Button"><h3>Button</h3><p class="lead">Botões de ação: o primário azul para a tarefa principal da tela, o secundário para ações de apoio e os botões compactos Editar / Excluir para linhas de tabela.</p><div class="stage"><div class="demo">
+  <div class="row">
+    <a class="primary-button" href="#">+ Nova movimentação</a>
+    <button type="button" class="btn-secondary">Exportar</button>
+    <button type="button" disabled>Salvar</button>
+  </div>
+  <div class="row">
+    <button type="button" class="edit-button">Editar</button>
+    <button type="button" class="delete-button">Excluir</button>
+    <button type="button" class="close-button" aria-label="Fechar">×</button>
+  </div>
+</div></div></section>
+<section class="comp" id="Badge"><h3>Badge</h3><p class="lead">Etiquetas em pílula que mostram o status de estoque de um produto ou a direção de uma movimentação, dentro de células de tabela.</p><div class="stage"><div class="demo">
+  <div class="row">
+    <span class="status status-normal">Normal</span>
+    <span class="status status-warning">Atenção</span>
+    <span class="status status-low">Estoque baixo</span>
+  </div>
+  <div class="row">
+    <span class="movement-entry">↑ Entrada</span>
+    <span class="movement-exit">↓ Saída</span>
+  </div>
+</div></div></section>
+<section class="comp" id="Alert"><h3>Alert</h3><p class="lead">Blocos tingidos da análise de estoque do dashboard: listam produtos abaixo ou perto do mínimo, ou confirmam que o estoque está saudável.</p><div class="stage"><div class="demo stack">
+  <div class="analysis-alert low" role="alert"><strong>🔴 Estoque baixo</strong><ul><li>Monitor 24" — estoque atual: 3 — mínimo: 5</li></ul></div>
+  <div class="analysis-alert warning"><strong>🟠 Atenção</strong><ul><li>Mouse sem fio está próximo do estoque mínimo.</li></ul></div>
+  <div class="analysis-alert normal"><strong>🟢 Estoque saudável</strong><p>Nenhum produto está abaixo do estoque mínimo.</p></div>
+</div></div></section>
+<section class="comp" id="StatCard"><h3>StatCard</h3><p class="lead">Bloco de indicador do dashboard: um ícone em quadrado tingido ao lado de um título curto e um número grande.</p><div class="stage"><div class="demo pad">
+  <section class="dashboard-cards">
+    <div class="dashboard-card"><div class="card-icon blue" aria-hidden="true">📦</div><div class="card-content"><span class="card-title">Produtos</span><strong>48</strong></div></div>
+    <div class="dashboard-card"><div class="card-icon green" aria-hidden="true">✓</div><div class="card-content"><span class="card-title">Itens em estoque</span><strong>1.240</strong></div></div>
+    <div class="dashboard-card"><div class="card-icon orange" aria-hidden="true">⚠</div><div class="card-content"><span class="card-title">Estoque baixo</span><strong>5</strong></div></div>
+    <div class="dashboard-card"><div class="card-icon purple" aria-hidden="true">↕</div><div class="card-content"><span class="card-title">Movimentações</span><strong>132</strong></div></div>
+  </section>
+</div></div></section>
+<section class="comp" id="DataTable"><h3>DataTable</h3><p class="lead">A visão em lista de produtos, movimentações e fornecedores: um card com cabeçalho opcional e uma tabela de largura total.</p><div class="stage"><div class="demo pad">
+  <div class="table-card">
+    <div class="table-header"><h3>Produtos cadastrados</h3><span>Lista de produtos e status do estoque.</span></div>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th class="num">Estoque</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody>
+          <tr><td><a class="product-link" href="#">Teclado mecânico</a></td><td>Periféricos</td><td class="num">42</td><td><span class="status status-normal">Normal</span></td><td><div class="table-actions"><button class="edit-button">Editar</button><button class="delete-button">Excluir</button></div></td></tr>
+          <tr><td><a class="product-link" href="#">Mouse sem fio</a></td><td>Periféricos</td><td class="num">14</td><td><span class="status status-warning">Atenção</span></td><td><div class="table-actions"><button class="edit-button">Editar</button><button class="delete-button">Excluir</button></div></td></tr>
+          <tr><td><a class="product-link" href="#">Monitor 24"</a></td><td>Monitores</td><td class="num">3</td><td><span class="status status-low">Estoque baixo</span></td><td><div class="table-actions"><button class="edit-button">Editar</button><button class="delete-button">Excluir</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></div></section>
+<section class="comp" id="ChartCard"><h3>ChartCard</h3><p class="lead">Card que envolve um gráfico do Chart.js no dashboard (estoque por produto, status do estoque, entradas × saídas).</p><div class="stage"><div class="demo pad">
+  <div class="chart-card">
+    <h3>Status do estoque</h3>
+    <div class="bars" role="img" aria-label="Normal 32, Atenção 11, Estoque baixo 5">
+      <div class="bar"><i style="height:100%;background:var(--chart-normal)"></i><span>Normal</span></div>
+      <div class="bar"><i style="height:34%;background:var(--chart-warning)"></i><span>Atenção</span></div>
+      <div class="bar"><i style="height:16%;background:var(--chart-low)"></i><span>Estoque baixo</span></div>
+      <div class="bar"><i style="height:62%;background:var(--chart-primary)"></i><span>Série única</span></div>
+    </div>
+    <div class="chart-legend"><span><i style="background:var(--chart-normal)"></i>Normal</span><span><i style="background:var(--chart-warning)"></i>Atenção</span><span><i style="background:var(--chart-low)"></i>Estoque baixo</span></div>
+  </div>
+</div></div></section>
+<section class="comp" id="ProductSummary"><h3>ProductSummary</h3><p class="lead">O topo da página de detalhe do produto: um card com os dados cadastrais ao lado de um card com o estoque atual em destaque.</p><div class="stage"><div class="demo pad">
+  <section class="product-overview">
+    <div class="product-info-card">
+      <h3>Informações do produto</h3>
+      <div class="product-info-grid">
+        <div><span>Categoria</span><strong>Periféricos</strong></div>
+        <div><span>Fornecedor</span><strong>TechParts Ltda.</strong></div>
+        <div><span>Estoque mínimo</span><strong>10 unidades</strong></div>
+        <div><span>Preço unitário</span><strong>R$ 289,90</strong></div>
+      </div>
+    </div>
+    <div class="product-stock-card">
+      <span>Estoque atual</span>
+      <strong>42</strong>
+      <small>Atualizado em 17/11/2026</small>
+    </div>
+  </section>
+</div></div></section>
+<section class="comp" id="FormField"><h3>FormField</h3><p class="lead">Campo de formulário: rótulo, controle (input, select ou textarea) e texto de ajuda ou erro.</p><div class="stage"><div class="demo grid2">
+  <div class="field"><label for="f1">Nome do produto</label><input id="f1" placeholder="Ex.: Teclado mecânico"><span class="field-hint">Como aparecerá nas listagens.</span></div>
+  <div class="field"><label for="f2">Categoria</label><select id="f2"><option>Periféricos</option><option>Monitores</option></select></div>
+  <div class="field is-invalid"><label for="f3">Quantidade</label><input id="f3" value="-4" aria-invalid="true" aria-describedby="f3e"><span class="field-error" id="f3e">Informe uma quantidade maior que zero.</span></div>
+  <div class="field"><label for="f4">SKU</label><input id="f4" value="SKU-00128" disabled><span class="field-hint">Gerado automaticamente.</span></div>
+</div></div></section>
+<section class="comp" id="Sidebar"><h3>Sidebar</h3><p class="lead">A coluna escura fixa de navegação em todas as telas autenticadas: marca, links das seções e rodapé com a versão.</p><div class="stage"><div style="display:flex;height:520px;background:var(--surface-page)">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><h2>Smart Stock</h2><span>Management System</span></div>
+    <nav class="sidebar-menu" aria-label="Principal">
+      <a href="#" class="menu-item active" aria-current="page"><span aria-hidden="true">▦</span><span class="menu-text">Início</span></a>
+      <a href="#" class="menu-item"><span aria-hidden="true">▣</span><span class="menu-text">Produtos</span></a>
+      <a href="#" class="menu-item"><span aria-hidden="true">↕</span><span class="menu-text">Movimentações</span></a>
+      <a href="#" class="menu-item"><span aria-hidden="true">▤</span><span class="menu-text">Fornecedores</span></a>
+      <a href="#" class="menu-item"><span aria-hidden="true">◫</span><span class="menu-text">Relatórios</span></a>
+      <a href="#" class="menu-item"><span aria-hidden="true">⚙</span><span class="menu-text">Configurações</span></a>
+    </nav>
+    <div class="sidebar-footer">Smart Stock Manager<small>v1.0.0</small></div>
+  </aside>
+</div></div></section>
+<section class="comp" id="Topbar"><h3>Topbar</h3><p class="lead">O cabeçalho branco no topo da área de conteúdo: breadcrumb e título da página à esquerda, usuário logado à direita.</p><div class="stage"><div style="background:var(--surface-page);padding-bottom:20px">
+  <header class="topbar">
+    <div><span class="breadcrumb">Sistema / Início</span><h1>Dashboard</h1></div>
+    <div class="user-area"><div class="user-avatar" aria-hidden="true">A</div><div class="user-info"><strong>Administrador</strong><span>Administrador</span></div></div>
+  </header>
+</div></div></section>
+<section class="comp" id="Modal"><h3>Modal</h3><p class="lead">Diálogo centralizado sobre um véu escuro para criar ou editar registros (novo produto, nova movimentação, novo fornecedor).</p><div class="stage"><div style="position:relative;height:580px;transform:translateZ(0)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><h2 id="m-title">Nova movimentação</h2><span>Registre uma entrada ou saída de estoque.</span></div>
+        <button type="button" class="close-button" aria-label="Fechar">×</button>
+      </div>
+      <form class="form" onsubmit="return false">
+        <div class="field"><label for="m-product">Produto</label><select id="m-product"><option>Selecione um produto</option><option>Teclado mecânico</option></select></div>
+        <div class="field"><label for="m-type">Tipo</label><select id="m-type"><option>Entrada</option><option>Saída</option></select></div>
+        <div class="field"><label for="m-qty">Quantidade</label><input id="m-qty" type="number" placeholder="0"></div>
+        <div class="modal-footer"><button type="button" class="btn-secondary">Cancelar</button><button type="submit">Registrar movimentação</button></div>
+      </form>
+    </div>
+  </div>
+</div></div></section>
+<section class="comp" id="LoginCard"><h3>LoginCard</h3><p class="lead">A tela de acesso: um card centralizado sobre o fundo da página com e-mail, senha e o botão Entrar.</p><div class="stage"><div class="login-page" style="height:480px">
+  <main class="login-container">
+    <section class="login-card">
+      <h1>Smart Stock Manager</h1>
+      <p class="login-subtitle">Acesse sua conta</p>
+      <form class="form" onsubmit="return false">
+        <div class="field"><label for="l-email">E-mail</label><input type="email" id="l-email" placeholder="seu@email.com" autocomplete="email"></div>
+        <div class="field"><label for="l-pass">Senha</label><input type="password" id="l-pass" placeholder="Digite sua senha" autocomplete="current-password"></div>
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+</div></div></section>
+</section>
+</main></div>
+<script>
+const b=document.getElementById('theme'),h=document.documentElement;
+b.addEventListener('click',()=>{const d=h.dataset.theme==='dark';h.dataset.theme=d?'light':'dark';b.textContent=d?'Tema escuro':'Tema claro';});
+</script>
+</body></html>

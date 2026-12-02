@@ -1,0 +1,41 @@
+# Smart Stock — microsserviço de compras (Java + Spring Boot)
+
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: compras
+  jackson:
+    # Mesmo formato de JSON dos outros serviços: id_pedido, total_brl...
+    property-naming-strategy: SNAKE_CASE
+  datasource:
+    # Padrão: o mesmo arquivo SQLite usado pelos serviços Python e C#
+    url: jdbc:sqlite:${DB_PATH:../../ai/data/smart_stock.db}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 4
+      connection-init-sql: PRAGMA busy_timeout = 10000
+
+smartstock:
+  # URL do serviço Python (previsão de demanda)
+  previsao-url: ${PREVISAO_URL:http://localhost:5000}
+  datas-como-texto: true
+  origens-permitidas: ${ORIGENS_PERMITIDAS:http://localhost:5173,http://127.0.0.1:5500}
+
+# Saúde e métricas (Prometheus lê /actuator/prometheus)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      servico: compras-java
+
+# Swagger UI: /swagger-ui.html · especificação: /v3/api-docs
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

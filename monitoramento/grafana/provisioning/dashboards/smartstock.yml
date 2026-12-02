@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Smart Stock
+    folder: Smart Stock
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

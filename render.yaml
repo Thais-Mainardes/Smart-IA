@@ -1,0 +1,28 @@
+# Demonstração online no Render (https://render.com) — plano gratuito.
+# No Render: New > Blueprint > escolha este repositório. Ele lê este arquivo e sobe tudo.
+#
+# Roda o sistema completo (telas + API Python + Smart AI no modo local) em um único serviço,
+# com MODO_DEMO ligado: contas públicas protegidas e banco que volta ao original todo dia.
+# Os microsserviços Java/C#, o PostgreSQL e o Grafana ficam para o docker compose.
+
+services:
+  - type: web
+    name: smart-stock-manager
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: MODO_DEMO
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_PATH
+        value: /dados/smart_stock.db
+      - key: BACKUP_AUTOMATICO
+        value: "false"
+      - key: USAR_IA
+        value: "false"
+      - key: AUDITORIA_RETENCAO_DIAS
+        value: "30"

@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS auditoria;
+DROP TABLE IF EXISTS itens_pedido;
+DROP TABLE IF EXISTS pedidos_compra;
+DROP TABLE IF EXISTS movimentacoes;
+DROP TABLE IF EXISTS produtos;
+DROP TABLE IF EXISTS fornecedores;
+CREATE TABLE fornecedores (id_fornecedor VARCHAR(15) PRIMARY KEY, razao_social VARCHAR(150) NOT NULL, cnpj VARCHAR(20) NOT NULL, contato_principal VARCHAR(100), telefone VARCHAR(25), email VARCHAR(120), cidade_uf VARCHAR(80), lead_time_dias INT NOT NULL DEFAULT 3);
+CREATE TABLE produtos (sku VARCHAR(15) PRIMARY KEY, produto VARCHAR(150) NOT NULL, categoria VARCHAR(60) NOT NULL, unidade VARCHAR(10) NOT NULL, id_fornecedor_padrao VARCHAR(15) NOT NULL, localizacao VARCHAR(50), estoque_atual INT NOT NULL, estoque_minimo INT NOT NULL, estoque_maximo INT NOT NULL, status_estoque VARCHAR(30) NOT NULL, custo_unitario_brl DECIMAL(10,2) NOT NULL, preco_venda_brl DECIMAL(10,2) NOT NULL);
+CREATE TABLE movimentacoes (id_movimentacao VARCHAR(15) PRIMARY KEY, data_hora TIMESTAMP NOT NULL, tipo_movimentacao VARCHAR(35) NOT NULL, sku VARCHAR(15) NOT NULL, quantidade INT NOT NULL, unidade VARCHAR(10) NOT NULL, valor_unitario_brl DECIMAL(10,2) NOT NULL, valor_total_brl DECIMAL(12,2) NOT NULL, documento_ref VARCHAR(30), parceiro_origem_destino VARCHAR(150), responsavel VARCHAR(100));
+CREATE TABLE pedidos_compra (id_pedido VARCHAR(15) PRIMARY KEY, id_fornecedor VARCHAR(15) NOT NULL, status VARCHAR(20) NOT NULL, criado_em TIMESTAMP NOT NULL, criado_por VARCHAR(100), enviado_em TIMESTAMP, recebido_em TIMESTAMP, recebido_por VARCHAR(100), observacao VARCHAR(300));
+CREATE TABLE itens_pedido (id_pedido VARCHAR(15) NOT NULL, sku VARCHAR(15) NOT NULL, quantidade INT NOT NULL, custo_unitario_brl DECIMAL(10,2) NOT NULL, PRIMARY KEY (id_pedido, sku));
+CREATE TABLE auditoria (id_auditoria INTEGER PRIMARY KEY AUTOINCREMENT, data_hora TIMESTAMP NOT NULL, id_usuario INTEGER, usuario VARCHAR(100), acao VARCHAR(40) NOT NULL, entidade VARCHAR(40) NOT NULL, chave VARCHAR(60), antes TEXT, depois TEXT, ip VARCHAR(64), servico VARCHAR(20) NOT NULL DEFAULT 'python');
+INSERT INTO fornecedores VALUES ('FOR-001', 'Alpha Componentes', '11.111.111/0001-11', 'Ana', '(41) 9999-0001', 'ana@alpha.com', 'Curitiba - PR', 4);
+INSERT INTO fornecedores VALUES ('FOR-002', 'Nexus Redes', '22.222.222/0001-22', 'Bruno', '(11) 9999-0002', 'bruno@nexus.com', 'São Paulo - SP', 3);
+INSERT INTO produtos VALUES ('SKU-1001', 'Mouse Óptico', 'Eletrônicos & TI', 'UN', 'FOR-001', 'A-01', 2, 20, 100, 'Vermelho (Crítico)', 65.00, 99.90);
+INSERT INTO produtos VALUES ('SKU-1002', 'Teclado', 'Eletrônicos & TI', 'UN', 'FOR-001', 'A-02', 15, 20, 80, 'Âmbar (Estoque Baixo)', 120.00, 180.00);
+INSERT INTO produtos VALUES ('SKU-1003', 'Cabo de Rede', 'Redes & Conectividade', 'CX', 'FOR-002', 'B-01', 1, 10, 40, 'Vermelho (Crítico)', 450.50, 600.00);
+INSERT INTO movimentacoes VALUES ('MOV-00009', '2026-11-01 10:00:00', 'Saída (Venda)', 'SKU-1001', -5, 'UN', 99.90, 499.50, 'NF 1', 'Cliente', 'Bruno');

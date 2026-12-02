@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Smart Stock + Smart AI",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/ai/server.py",
+            "cwd": "${workspaceFolder}/ai",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}/ai/.env"
+        }
+    ]
+}

@@ -1,0 +1,388 @@
+// =========================================
+// SMART STOCK MANAGER
+// API.JS — acesso ao banco de dados
+// =========================================
+//
+// Todas as telas leem e gravam por aqui. Com o servidor Python ligado,
+// os dados vêm do banco (ai/data/smart_stock.db). Desligado, as telas
+// mostram a cópia de data/base.js, somente para leitura.
+
+(function () {
+
+    const API_URL =
+        window.SMART_AI_URL ||
+        // Live Server (porta 5500) ou arquivo aberto direto → servidor local;
+        // servido pelo próprio Flask ou em deploy → mesma origem.
+        (location.protocol === "file:" || /^55\d\d$/.test(location.port) ? "http://127.0.0.1:5000" : "");
+
+    const MOVEMENT_TYPES = [
+        "Entrada (Compra)",
+        "Devolução Cliente",
+        "Saída (Venda)",
+        "Saída (Uso Interno)",
+        "Ajuste (Inventário)"
+    ];
+
+    const UNITS = ["UN", "CX", "PCT", "FD", "RL", "JG", "PAR", "GL", "KG", "L", "M"];
+
+    const STATUS = {
+        normal: { label: "Normal", badge: "status-normal" },
+        warning: { label: "Estoque baixo", badge: "status-warning" },
+        low: { label: "Crítico", badge: "status-low" }
+    };
+
+
+    // =========================================
+    // FORMATAÇÃO
+    // =========================================
+
+    const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const number = new Intl.NumberFormat("pt-BR");
+
+    function escapeHtml(text) {
+        return String(text ?? "").replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        }[c]));
+    }
+
+    // "2026-11-17 16:52:00" → Date
+    function parseDateTime(text) {
+        const [day, time = "00:00:00"] = String(text).split(" ");
+        const [y, m, d] = day.split("-").map(Number);
+        const [hh, mm] = time.split(":").map(Number);
+        return new Date(y, m - 1, d, hh, mm);
+    }
+
+    function formatDate(text) {
+        const date = parseDateTime(text);
+        return date.toLocaleDateString("pt-BR");
+    }
+
+    function formatDateTime(text) {
+        const date = parseDateTime(text);
+        return `${date.toLocaleDateString("pt-BR")} ${date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+
+    // =========================================
+    // STATUS (mesma regra das views do banco)
+    // =========================================
+
+    function statusKey(stock, minimum) {
+        if (stock <= minimum * 0.35) {
+            return "low";
+        }
+        if (stock <= minimum) {
+            return "warning";
+        }
+        return "normal";
+    }
+
+    function statusBadge(key) {
+        const info = STATUS[key] || STATUS.normal;
+        return `<span class="status ${info.badge}">${info.label}</span>`;
+    }
+
+
+    // =========================================
+    // FORMATO USADO PELAS TELAS
+    // =========================================
+
+    function toProduct(p) {
+        return {
+            code: p.sku,
+            name: p.produto,
+            category: p.categoria,
+            unit: p.unidade,
+            supplierId: p.id_fornecedor_padrao,
+            supplier: p.fornecedor,
+            leadTime: p.lead_time_dias,
+            location: p.localizacao || "",
+            stock: Number(p.estoque_atual),
+            minimumStock: Number(p.estoque_minimo),
+            maximumStock: Number(p.estoque_maximo),
+            cost: Number(p.custo_unitario_brl),
+            price: Number(p.preco_venda_brl),
+            status: p.status || statusKey(Number(p.estoque_atual), Number(p.estoque_minimo)),
+            reorder: Number(p.sugestao_compra || 0),
+            stockValue: Number(p.valor_estoque_brl || p.estoque_atual * p.custo_unitario_brl),
+            raw: p
+        };
+    }
+
+    function toMovement(m) {
+        const signed = Number(m.quantidade);
+        const when = parseDateTime(m.data_hora);
+
+        return {
+            id: m.id_movimentacao,
+            dateTime: m.data_hora,
+            when: { year: when.getFullYear(), month: when.getMonth(), day: when.getDate() },
+            productCode: m.sku,
+            product: m.produto,
+            category: m.categoria,
+            kind: m.tipo_movimentacao,
+            type: signed >= 0 ? "Entrada" : "Saída",
+            quantity: Math.abs(signed),
+            signedQuantity: signed,
+            unit: m.unidade,
+            unitValue: Number(m.valor_unitario_brl),
+            total: Number(m.valor_total_brl),
+            document: m.documento_ref || "",
+            partner: m.parceiro_origem_destino || "",
+            responsible: m.responsavel || ""
+        };
+    }
+
+    function toSupplier(f) {
+        return {
+            id: f.id_fornecedor,
+            name: f.razao_social,
+            cnpj: f.cnpj,
+            contact: f.contato_principal || "",
+            phone: f.telefone || "",
+            email: f.email || "",
+            city: f.cidade_uf || "",
+            leadTime: Number(f.lead_time_dias),
+            products: Number(f.total_produtos || 0)
+        };
+    }
+
+
+    // =========================================
+    // CHAMADAS
+    // =========================================
+
+    let online = null;
+
+    // ---------- Sessão ----------
+
+    const TOKEN_KEY = "ssm-token";
+    const USER_KEY = "ssm-usuario";
+    const COPY_KEY = "ssm-copia";
+
+    function storage() {
+        try {
+            return window.localStorage;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    const session = {
+        token: () => storage()?.getItem(TOKEN_KEY) || "",
+        user: () => {
+            try {
+                return JSON.parse(storage()?.getItem(USER_KEY) || "null");
+            } catch (error) {
+                return null;
+            }
+        },
+        save(token, user) {
+            storage()?.setItem(TOKEN_KEY, token);
+            storage()?.setItem(USER_KEY, JSON.stringify(user));
+            sessionStorage.removeItem(COPY_KEY);
+        },
+        clear() {
+            storage()?.removeItem(TOKEN_KEY);
+            storage()?.removeItem(USER_KEY);
+            sessionStorage.removeItem("smart-ai-conversa");
+        },
+        useCopy: () => sessionStorage.setItem(COPY_KEY, "1"),
+        isCopy: () => sessionStorage.getItem(COPY_KEY) === "1"
+    };
+
+    function goToLogin(message) {
+        session.clear();
+        if (!/login\.html$/.test(location.pathname)) {
+            const next = encodeURIComponent(location.pathname.split("/").pop() + location.search);
+            location.href = `login.html?next=${next}` + (message ? `&msg=${encodeURIComponent(message)}` : "");
+        }
+    }
+
+    async function request(path, options = {}, { raw = false } = {}) {
+        let response;
+        const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+        if (options.body instanceof FormData) {
+            delete headers["Content-Type"];   // o navegador define o boundary do multipart
+        }
+
+        if (session.token()) {
+            headers.Authorization = `Bearer ${session.token()}`;
+        }
+
+        try {
+            response = await fetch(API_URL + path, { ...options, headers });
+        } catch (error) {
+            online = false;
+            const offline = new Error(
+                "O servidor está desligado. Abra um terminal na pasta ai e rode: python server.py"
+            );
+            offline.offline = true;
+            throw offline;
+        }
+
+        online = true;
+
+        const publica = path.startsWith("/api/login") || path.startsWith("/api/senha/");
+
+        if (response.status === 401 && !publica) {
+            const data = await response.json().catch(() => ({}));
+            goToLogin(data.erro);
+            throw new Error(data.erro || "Entre no sistema para continuar.");
+        }
+
+        // Primeiro acesso ou senha temporária: só libera depois de trocar a senha
+        if (response.status === 403 && !publica) {
+            const data = await response.clone().json().catch(() => ({}));
+            if (data.trocar_senha && !/conta\.html$/.test(location.pathname)) {
+                location.href = "conta.html?trocar=1";
+                throw new Error(data.erro);
+            }
+        }
+
+        if (raw && response.ok) {
+            return response;
+        }
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.erro || `Erro ${response.status}`);
+        }
+
+        return data;
+    }
+
+    // Baixa um arquivo protegido (PDF/Excel) usando o token.
+    async function download(path, fallbackName) {
+        const response = await request(path, { method: "GET" }, { raw: true });
+        const blob = await response.blob();
+        const header = response.headers.get("Content-Disposition") || "";
+        const name = (header.match(/filename="([^"]+)"/) || [])[1] || fallbackName;
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+    }
+
+    function fromRaw(raw) {
+        return {
+            products: (raw.produtos || []).map(toProduct),
+            suppliers: (raw.fornecedores || []).map(toSupplier),
+            movements: (raw.movimentacoes || []).map(toMovement)
+        };
+    }
+
+    // Carrega produtos, fornecedores e movimentações.
+    // { online: true } vem do banco; { online: false } vem da cópia.
+    async function load() {
+        try {
+            const raw = await request("/api/dados");
+            return { online: true, ...fromRaw(raw) };
+        } catch (error) {
+            if (!error.offline) {
+                throw error;
+            }
+            const copy = window.SMART_STOCK_BASE || {};
+            return { online: false, copyDate: copy.geradoEm, ...fromRaw(copy) };
+        }
+    }
+
+    function send(method, path, body) {
+        return request(path, { method, body: JSON.stringify(body) });
+    }
+
+
+    // =========================================
+    // AVISO DE MODO SEM SERVIDOR
+    // =========================================
+
+    function showOfflineBanner(copyDate) {
+        if (document.querySelector(".offline-banner")) {
+            return;
+        }
+
+        const banner = document.createElement("div");
+        banner.className = "offline-banner";
+        banner.setAttribute("role", "status");
+        banner.innerHTML =
+            `<strong>Servidor desligado.</strong> Mostrando a cópia do banco` +
+            (copyDate ? ` de ${escapeHtml(formatDateTime(copyDate))}` : "") +
+            `, somente para leitura. Para cadastrar e registrar, rode <code>python server.py</code> na pasta <code>ai</code>.`;
+
+        const page = document.querySelector(".page-main, .dash-hero");
+        if (page) {
+            page.parentNode.insertBefore(banner, page);
+        } else {
+            document.body.prepend(banner);
+        }
+    }
+
+
+    window.SmartAPI = {
+        load,
+        isOnline: () => online,
+        showOfflineBanner,
+
+        createProduct: data => send("POST", "/api/produtos", data).then(toProduct),
+        updateProduct: (sku, data) => send("PUT", `/api/produtos/${encodeURIComponent(sku)}`, data).then(toProduct),
+        deleteProduct: sku => send("DELETE", `/api/produtos/${encodeURIComponent(sku)}`),
+        createMovement: data => send("POST", "/api/movimentacoes", data).then(toMovement),
+        createSupplier: data => send("POST", "/api/fornecedores", data).then(toSupplier),
+        insights: () => request("/api/insights"),
+
+        session,
+        goToLogin,
+        download,
+        request,
+        status: () => request("/api/status"),
+        login: (email, senha) => send("POST", "/api/login", { email, senha }),
+        me: () => request("/api/me"),
+        changePassword: (senha_atual, nova_senha) => send("POST", "/api/me/senha", { senha_atual, nova_senha }),
+        endSessions: () => send("POST", "/api/me/encerrar-sessoes", {}),
+        logout: () => send("POST", "/api/logout", {}),
+        forgotPassword: email => send("POST", "/api/senha/esqueci", { email }),
+        resetPassword: (token, nova_senha) => send("POST", "/api/senha/redefinir", { token, nova_senha }),
+        users: () => request("/api/usuarios"),
+        createUser: data => send("POST", "/api/usuarios", data),
+        updateUser: (id, data) => send("PUT", `/api/usuarios/${id}`, data),
+        resetUserPassword: id => send("POST", `/api/usuarios/${id}/redefinir-senha`, {}),
+        anonymizeUser: id => send("POST", `/api/usuarios/${id}/anonimizar`, {}),
+        audit: params => request(`/api/auditoria?${new URLSearchParams(params)}`),
+        backups: () => request("/api/admin/backups"),
+        createBackup: () => send("POST", "/api/admin/backups", {}),
+
+        forecast: () => request("/api/previsao"),
+        orders: () => request("/api/pedidos"),
+        orderSuggestions: () => request("/api/pedidos/sugestoes"),
+        generateOrders: fornecedores => send("POST", "/api/pedidos/gerar", { fornecedores }),
+        createOrder: data => send("POST", "/api/pedidos", data),
+        orderAction: (id, action) => send("POST", `/api/pedidos/${encodeURIComponent(id)}/${action}`, {}),
+        reports: () => request("/api/relatorios"),
+        supplierPanel: id => request(`/api/painel/fornecedores/${encodeURIComponent(id)}`),
+        importProducts: (arquivo, confirmar) => {
+            const dados = new FormData();
+            dados.append("arquivo", arquivo);
+            return request(`/api/planilhas/produtos${confirmar ? "?confirmar=1" : ""}`, { method: "POST", body: dados });
+        }
+    };
+
+    window.SmartFormat = {
+        money: value => money.format(Number(value) || 0),
+        number: value => number.format(Number(value) || 0),
+        date: formatDate,
+        dateTime: formatDateTime,
+        escapeHtml,
+        statusKey,
+        statusBadge,
+        STATUS,
+        MOVEMENT_TYPES,
+        UNITS
+    };
+
+})();

@@ -1,0 +1,43 @@
+<!-- @dsCard height=288 -->
+<div class="cover">
+  <svg class="art" viewBox="0 0 480 288" width="480" height="288" aria-hidden="true">
+    <!--
+      blocks: text-primary slab 96x288 (the sidebar), action-primary 2x2 tile 112x112, tile-blue-bg tiles 46x46, chart-normal + chart-low badge pills 112x20 / 46x20
+      arrangement: one tall dark slab on the left edge with a modular tile grid beside it, like the app shell (sidebar + stat cards)
+      pattern: geometric, modular, dense UI -> tiles cut by radius-10 / radius-12, one merged 2x2 like the primary block; "a dashboard of cards" is how the README describes the product
+      scales: tile 46px (card-icon), gap space-20 (pitch 66), radii radius-10, radius-12, radius-pill (20px -> half the pill height)
+    -->
+    <rect class="ink" x="0" y="0" width="96" height="288"/>
+    <rect class="brand r12" x="126" y="24" width="112" height="112"/>
+    <rect class="tint r10" x="258" y="24" width="46" height="46"/>
+    <rect class="tint r10" x="324" y="24" width="46" height="46"/>
+    <rect class="tint r10" x="390" y="24" width="46" height="46"/>
+    <rect class="tint r10" x="258" y="90" width="46" height="46"/>
+    <rect class="tint r10" x="324" y="90" width="112" height="46"/>
+    <rect class="tint r10" x="126" y="156" width="46" height="46"/>
+    <rect class="tint r10" x="192" y="156" width="112" height="46"/>
+    <rect class="tint r10" x="390" y="156" width="46" height="46"/>
+    <rect class="tint r10" x="126" y="222" width="112" height="46"/>
+    <rect class="ok" x="258" y="235" width="112" height="20" rx="10"/>
+    <rect class="low" x="390" y="235" width="46" height="20" rx="10"/>
+  </svg>
+  <div class="name">
+    <h1>Smart Stock<br>Manager</h1>
+    <p>Controle de estoque, produtos, fornecedores e movimentações.</p>
+  </div>
+</div>
+<style>
+  html, body { margin: 0; background: var(--surface-page); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--surface-page); font-family: var(--font-sans); }
+  .art { position: absolute; left: 480px; top: 0; }
+  .ink { fill: var(--text-primary); }
+  .brand { fill: var(--action-primary); }
+  .tint { fill: var(--tile-blue-bg); }
+  .ok { fill: var(--chart-normal); }
+  .low { fill: var(--chart-low); }
+  .r10 { rx: var(--radius-10); }
+  .r12 { rx: var(--radius-12); }
+  .name { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name h1 { margin: 0; font-size: 64px; line-height: 0.95; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; }
+  .name p { margin: 14px 0 0; font-size: 14px; color: var(--text-secondary); }
+</style>

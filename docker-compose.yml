@@ -1,0 +1,143 @@
+# =========================================================
+# Smart Stock Manager — ambiente completo (produção)
+#
+#   docker compose up -d --build
+#
+#   Sistema ............ http://localhost:8080
+#   API (Swagger) ...... http://localhost:8080/api/docs
+#   Grafana ............ http://localhost:3000   (admin / valor de GRAFANA_SENHA)
+#   Prometheus ......... http://localhost:9090
+#
+# Python (login, IA, previsão, relatórios, telas) · Java (compras) · C# (cadastros)
+# atrás de um gateway Nginx, todos no mesmo PostgreSQL, com backup diário e monitoramento.
+# Precisa de ai/.env com SECRET_KEY (32+ caracteres) e POSTGRES_PASSWORD.
+# =========================================================
+
+x-banco: &banco
+  POSTGRES_HOST: postgres
+  POSTGRES_DB: smartstock
+  POSTGRES_USER: smartstock
+  DATABASE_URL: postgresql://smartstock:${POSTGRES_PASSWORD:-smartstock}@postgres:5432/smartstock
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smartstock
+      POSTGRES_USER: smartstock
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartstock}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartstock -d smartstock"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  python-ai:
+    build: .
+    env_file: ai/.env
+    environment:
+      <<: *banco
+      BACKUP_AUTOMATICO: "false"   # o backup do PostgreSQL é feito pelo container "backup"
+      LOG_FORMATO: json
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/status')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  compras-java:
+    build: services/compras-java
+    env_file: ai/.env
+    environment:
+      <<: *banco
+      SPRING_PROFILES_ACTIVE: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartstock}
+      PREVISAO_URL: http://python-ai:5000
+    depends_on:
+      python-ai:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cadastros-dotnet:
+    build: services/cadastros-dotnet
+    env_file: ai/.env
+    environment:
+      <<: *banco
+    depends_on:
+      python-ai:
+        condition: service_healthy
+    restart: unless-stopped
+
+  gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - python-ai
+      - compras-java
+      - cadastros-dotnet
+    restart: unless-stopped
+
+  backup:
+    image: postgres:16-alpine
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    environment:
+      DATABASE_URL: postgresql://smartstock:${POSTGRES_PASSWORD:-smartstock}@postgres:5432/smartstock
+      BACKUP_MANTER: "14"
+    volumes:
+      - ./monitoramento/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    depends_on:
+      python-ai:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./monitoramento/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_SENHA:-smartstock}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoramento/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoramento/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  # Opcional: Oracle Database Free para o serviço Java (perfil "oracle").
+  # Veja services/compras-java/README.md.  docker compose --profile oracle up -d oracle
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    profiles: ["oracle"]
+    environment:
+      ORACLE_PASSWORD: smartstock
+      APP_USER: smartstock
+      APP_USER_PASSWORD: smartstock
+    ports:
+      - "1521:1521"
+
+volumes:
+  postgres:
+  prometheus:
+  grafana:

@@ -1,0 +1,19 @@
+# Prometheus — coleta as métricas dos três serviços a cada 15 segundos
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: python-ai
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["python-ai:5000"]
+
+  - job_name: compras-java
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["compras-java:8081"]
+
+  - job_name: cadastros-dotnet
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["cadastros-dotnet:8082"]

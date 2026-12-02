@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movimentações - Smart Stock Manager</title>
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/bundle.css">
+    <link rel="stylesheet" href="css/shell.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/assistant.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%233b82f6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23a855f7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M9 21V13M16 21V9M23 21v-5%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+    <script src="js/theme.js"></script>
+</head>
+
+<body class="dash-body">
+
+    <div class="dash-page">
+
+        <aside class="dash-sidebar" aria-label="Menu">
+
+            <a href="index.html" class="dash-brand" aria-label="Smart Stock Manager - Início">
+                <span class="dash-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5L12 3.5l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16.5l8 4 8-4"/></svg></span>
+                <span class="dash-brand-text"><strong>Smart Stock</strong><small>Gestão de estoque</small></span>
+            </a>
+
+            <button type="button" class="dash-search" data-busca aria-label="Buscar (Ctrl+K)">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar…</span><kbd>Ctrl K</kbd>
+            </button>
+
+            <nav class="dash-nav" aria-label="Principal">
+                <span class="dash-nav-group">Visão geral</span>
+                <a href="index.html" title="Dashboard"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
+                <span class="dash-nav-group">Operação</span>
+                <a href="products.html" title="Produtos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Produtos</span></a>
+                <a href="movements.html" class="is-active" aria-current="page" title="Movimentações"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4"/><path d="M3 8l4-4 4 4"/><path d="M17 4v16"/><path d="M21 16l-4 4-4-4"/></svg><span>Movimentações</span></a>
+                <a href="compras.html" title="Compras"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L22 7H6"/></svg><span>Compras</span></a>
+                <a href="suppliers.html" title="Fornecedores"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><span>Fornecedores</span></a>
+                <span class="dash-nav-group">Análise</span>
+                <a href="relatorios.html" title="Relatórios"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-5"/><path d="M11 16V6"/><path d="M16 16v-8"/><path d="M21 16v-3"/></svg><span>Relatórios</span></a>
+                <span class="dash-nav-group">Administração</span>
+                <a href="auditoria.html" data-admin title="Auditoria"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Auditoria</span></a>
+                <a href="conta.html" title="Minha conta"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Minha conta</span></a>
+            </nav>
+
+            <div class="dash-tools">
+                <button type="button" class="dash-icon-button dash-bell" data-notificacoes aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dash-bell-badge" hidden></i></button>
+                <button type="button" class="dash-icon-button" data-theme-toggle aria-label="Alternar tema"></button>
+                <a href="login.html" class="dash-icon-button" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></a>
+            </div>
+
+        </aside>
+
+        <div class="page-main">
+
+            <main class="page-content">
+                <div class="product-page-header">
+                    <div>
+                        <h2>Movimentações de estoque</h2>
+                        <p>Entradas, saídas, devoluções e ajustes registrados no banco.</p>
+                    </div>
+                    <button type="button" id="new-movement" class="primary-button">+ Nova movimentação</button>
+                </div>
+
+                <section class="toolbar" aria-label="Filtros">
+                    <label class="toolbar-search">
+                        <span class="sr-only">Buscar movimentação</span>
+                        <input type="search" id="movement-search" placeholder="Buscar por produto, SKU, documento ou parceiro…">
+                    </label>
+                    <label>
+                        <span>Tipo</span>
+                        <select id="filter-kind"><option value="">Todos</option></select>
+                    </label>
+                    <label>
+                        <span>Mês</span>
+                        <select id="filter-month"><option value="">Todos</option></select>
+                    </label>
+                    <span class="toolbar-count" id="movement-count"></span>
+                </section>
+
+                <section class="table-card">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Produto</th>
+                                    <th>Tipo</th>
+                                    <th class="num">Qtd.</th>
+                                    <th class="num">Valor</th>
+                                    <th>Origem / destino · documento</th>
+                                    <th>Responsável</th>
+                                </tr>
+                            </thead>
+                            <tbody id="movement-list"></tbody>
+                        </table>
+                    </div>
+                    <nav class="pager" id="movement-pager" aria-label="Páginas"></nav>
+                </section>
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL -->
+    <div id="movement-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="movement-modal-title" hidden>
+        <div class="modal-content modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h2 id="movement-modal-title">Nova movimentação</h2>
+                    <span>Registre uma entrada, saída, devolução ou ajuste.</span>
+                </div>
+                <button type="button" class="close-button" data-close aria-label="Fechar">×</button>
+            </div>
+            <form id="movement-form" class="form" novalidate>
+                <div class="form-grid">
+                    <div class="field span-2">
+                        <label for="movement-product">Produto</label>
+                        <input type="text" id="movement-product" list="movement-product-options" placeholder="Digite o nome ou o SKU" required><datalist id="movement-product-options"></datalist>
+                        <span class="field-hint"><span id="movement-product-info"></span></span>
+                    </div>
+                    <div class="field">
+                        <label for="movement-kind">Tipo</label>
+                        <select id="movement-kind" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="movement-quantity">Quantidade</label>
+                        <input type="number" id="movement-quantity" step="1" required>
+                        <span class="field-hint"><span id="movement-quantity-hint">Em ajustes, use número negativo para baixar.</span></span>
+                    </div>
+                    <div class="field">
+                        <label for="movement-document">Documento</label>
+                        <input type="text" id="movement-document" maxlength="30" placeholder="NF-e, PED, REQ…">
+                    </div>
+                    <div class="field">
+                        <label for="movement-partner">Origem / destino</label>
+                        <input type="text" id="movement-partner" maxlength="150">
+                    </div>
+                    <div class="field span-2">
+                        <label for="movement-responsible">Responsável</label>
+                        <input type="text" id="movement-responsible" readonly>
+                        <span class="field-hint">Preenchido com o usuário logado.</span>
+                    </div>
+                </div>
+                <p class="form-error" role="alert" hidden></p>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close>Cancelar</button>
+                    <button type="submit">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<script src="data/base.js"></script>
+<script src="js/api.js"></script>
+<script src="js/session.js"></script>
+<script src="js/central.js"></script>
+<script src="js/crud-ui.js"></script>
+<script src="js/movements.js"></script>
+<script src="js/assistant.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+# dependências
+node_modules/
+
+# arquivos de ambiente
+.env
+.env.local
+
+# logs
+*.log
+
+# arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# arquivos de IDE
+.vscode/
+.idea/
+
+# arquivos de build
+dist/
+build/
+# configurações do VS Code compartilhadas no projeto
+!.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Python (pasta ai/)
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+ai/app/database/historico.json
+ai/data/smart_stock.db
+backups/
+ai/backups/
+ai/logs/
+
+# bancos locais e arquivos gerados
+ai/data/*.db
+ai/data/*.db-wal
+ai/data/*.db-shm
+coverage.xml
+.coverage
+htmlcov/
+test-results/
+
+# .NET e Java
+services/cadastros-dotnet/**/bin/
+services/cadastros-dotnet/**/obj/
+services/compras-java/target/

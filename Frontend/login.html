@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login - Smart Stock Manager</title>
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/bundle.css">
+    <link rel="stylesheet" href="css/shell.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%233b82f6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23a855f7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M9 21V13M16 21V9M23 21v-5%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/layout.css">
+    <script src="js/theme.js"></script>
+
+</head>
+
+<body class="login-page dash-body">
+
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema" style="position:fixed;top:20px;right:20px">☾</button>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-brand">
+                <span class="dash-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5L12 3.5l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16.5l8 4 8-4"/></svg></span>
+                <span class="dash-brand-text"><strong>Smart Stock</strong><small>Gestão de estoque</small></span>
+            </div>
+
+            <h1>Entrar no sistema</h1>
+
+            <p class="login-subtitle">
+                Acesse sua conta
+            </p>
+
+            <form id="login-form" class="form">
+                <label for="email">
+                    E-mail
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="seu@email.com"
+                    autocomplete="username"
+                    required
+                >
+                <label for="password">
+                    Senha
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+                <button type="submit">
+                    Entrar
+                </button>
+                <button type="button" class="link-button login-forgot" id="show-forgot">Esqueci minha senha</button>
+            </form>
+
+            <form id="forgot-form" class="form" hidden>
+                <p class="login-subtitle">Informe seu e-mail. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha.</p>
+                <label for="forgot-email">E-mail</label>
+                <input type="email" id="forgot-email" placeholder="seu@email.com" autocomplete="username" required>
+                <button type="submit">Enviar link</button>
+                <button type="button" class="link-button login-forgot" data-back>Voltar para o login</button>
+            </form>
+
+            <form id="reset-form" class="form" hidden>
+                <p class="login-subtitle">Crie sua nova senha.</p>
+                <label for="reset-password">Nova senha</label>
+                <input type="password" id="reset-password" autocomplete="new-password" minlength="8" required>
+                <span class="field-hint">Pelo menos 8 caracteres, com letras e números.</span>
+                <label for="reset-confirm">Repita a nova senha</label>
+                <input type="password" id="reset-confirm" autocomplete="new-password" minlength="8" required>
+                <button type="submit">Salvar e entrar</button>
+            </form>
+
+            <p id="login-message" role="status"></p>
+            <button type="button" id="use-copy" class="btn-secondary login-copy" hidden>
+                Ver a cópia do banco (somente leitura)
+            </button>
+            <div class="login-hint" id="login-hint">
+                <p>Acessos de demonstração (senha inicial <strong>123456</strong>, troca obrigatória no primeiro acesso):</p>
+                <p><strong>admin@smartstock.com</strong> · administrador</p>
+                <p><strong>operador@smartstock.com</strong> · operador</p>
+            </div>
+            <p class="login-legal"><a href="privacidade.html">Privacidade e LGPD</a></p>
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

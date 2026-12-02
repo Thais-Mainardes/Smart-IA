@@ -1,0 +1,15 @@
+# Perfil Oracle: rode com SPRING_PROFILES_ACTIVE=oracle
+# Crie as tabelas com db/oracle/schema.sql antes de subir o serviço.
+
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@//${ORACLE_HOST:localhost}:${ORACLE_PORT:1521}/${ORACLE_SERVICE:FREEPDB1}
+    username: ${ORACLE_USER:smartstock}
+    password: ${ORACLE_PASSWORD:smartstock}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 10
+      connection-init-sql: SELECT 1 FROM DUAL
+
+smartstock:
+  datas-como-texto: false

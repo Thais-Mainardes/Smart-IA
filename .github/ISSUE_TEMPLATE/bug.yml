@@ -1,0 +1,30 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: o-que
+    attributes:
+      label: O que aconteceu?
+      description: E o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Entre como admin
+        2. Abra Compras
+        3. Clique em ...
+    validations:
+      required: true
+  - type: dropdown
+    id: como-roda
+    attributes:
+      label: Como você está rodando?
+      options: [INICIAR.bat / server.py, Docker Compose, Demonstração online]
+  - type: textarea
+    id: extras
+    attributes:
+      label: Prints, logs ou mensagem de erro
