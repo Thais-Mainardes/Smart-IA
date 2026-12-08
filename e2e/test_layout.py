@@ -79,3 +79,24 @@ def test_para_hoje_no_dashboard(pagina, url):
     entrar(pagina, url)
     expect(pagina.locator("#hoje")).to_be_visible()
     expect(pagina.locator("#hoje-parado")).to_contain_text("R$")
+
+
+def test_foto_do_produto(pagina, url, tmp_path):
+    from PIL import Image
+    arquivo = tmp_path / "foto.jpg"
+    Image.new("RGB", (800, 600), (40, 90, 200)).save(arquivo)
+
+    entrar(pagina, url)
+    abrir(pagina, url, "/product.html?code=SKU-1010")
+    expect(pagina.locator("#product-photo .thumb-empty")).to_be_visible()      # ícone da categoria
+    pagina.set_input_files("[data-photo-input]", str(arquivo))
+    expect(pagina.locator("#product-photo img")).to_be_visible()
+    expect(pagina.locator("[data-photo-remove]")).to_be_visible()
+
+    # A miniatura aparece na lista e na busca
+    abrir(pagina, url, "/products.html")
+    pagina.fill("#product-search", "SKU-1010")
+    expect(pagina.locator("#product-list .thumb img")).to_have_count(1)
+    pagina.keyboard.press("Control+k")
+    pagina.fill(".cmdk input", "SKU-1010")
+    expect(pagina.locator(".cmdk-item .thumb img").first).to_be_visible()

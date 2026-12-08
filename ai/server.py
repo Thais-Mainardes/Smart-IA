@@ -29,7 +29,7 @@ from app.services import email as email_service
 from app.core.stock_analysis import gerar_insights, normalizar_movimentacoes, normalizar_produtos
 from app.database import conexao as conexao_db
 from app.database import extras, orders, stock_db
-from app.database import auditoria, backup, conversas
+from app.database import auditoria, backup, conversas, imagens
 from app.core import central
 from app.services import planilhas, demo
 from app.database.sessao import banco, fechar_banco
@@ -318,6 +318,53 @@ def listar_notificacoes():
     return jsonify(central.notificacoes(banco(), g.usuario))
 
 
+# ---------- Fotos dos produtos ----------
+# Ficam em /api/imagens (e não em /api/produtos) porque, no Docker, o gateway manda
+# /api/produtos para o serviço C#. A leitura não pede login: a foto é usada direto
+# em <img>, que não envia o token; a versão na URL deixa o navegador guardar em cache.
+
+@app.get("/api/imagens/produtos")
+@requer_login()
+def versoes_das_fotos():
+    """{sku: versão} dos produtos que têm foto."""
+    return jsonify(imagens.versoes(banco()))
+
+
+@app.get("/api/imagens/produtos/<sku>")
+def foto_do_produto(sku):
+    """Foto do produto em WebP. ?tam=mini devolve a miniatura quadrada (200 px)."""
+    achada = imagens.obter(banco(), sku, miniatura=request.args.get("tam") == "mini")
+    if achada is None:
+        return _erro("Este produto não tem foto.", 404)
+    conteudo, tipo, versao = achada
+    resposta = Response(conteudo, mimetype=tipo)
+    etag = f'"{sku}-{versao}-{request.args.get("tam", "foto")}"'
+    resposta.headers["ETag"] = etag
+    if request.headers.get("If-None-Match") == etag:
+        return Response(status=304, headers={"ETag": etag})
+    # Com ?v= a URL muda quando a foto muda: pode guardar por um ano
+    resposta.headers["Cache-Control"] = ("public, max-age=31536000, immutable"
+                                        if request.args.get("v") == str(versao) else "no-cache")
+    return resposta
+
+
+@app.put("/api/imagens/produtos/<sku>")
+@requer_login("admin")
+def enviar_foto(sku):
+    """Envia ou troca a foto (multipart, campo 'imagem'; JPG, PNG, WebP ou GIF até 8 MB)."""
+    arquivo = request.files.get("imagem")
+    conteudo = arquivo.read(imagens.LIMITE_BYTES + 1) if arquivo else b""
+    return jsonify(imagens.salvar(banco(), sku, conteudo, g.usuario["nome"]))
+
+
+@app.delete("/api/imagens/produtos/<sku>")
+@requer_login("admin")
+def remover_foto(sku):
+    """Remove a foto do produto."""
+    imagens.remover(banco(), sku)
+    return jsonify({"ok": True})
+
+
 @app.get("/api/painel/hoje")
 @requer_login()
 def painel_hoje():
@@ -444,7 +491,8 @@ def todos_os_dados():
         "produtos": stock_db.listar_produtos(conexao),
         "fornecedores": stock_db.listar_fornecedores(conexao),
         "movimentacoes": stock_db.listar_movimentacoes(conexao),
-        "kpis": stock_db.kpis(conexao)
+        "kpis": stock_db.kpis(conexao),
+        "imagens": imagens.versoes(conexao)
     })
 
 

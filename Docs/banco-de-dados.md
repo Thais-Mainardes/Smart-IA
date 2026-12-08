@@ -24,6 +24,7 @@ serviços migrem ao mesmo tempo.
 | 001 | Esquema original + dados de exemplo |
 | 002 | `usuarios`, `pedidos_compra`, `itens_pedido` |
 | 003 | `auditoria`, campos de segurança dos usuários, `conversas`, `mensagens_ia` |
+| 004 | `produto_imagens` (fotos dos produtos) |
 
 ## 3. Tabelas
 
@@ -36,6 +37,7 @@ serviços migrem ao mesmo tempo.
 | `itens_pedido` | Itens de cada pedido | `id_pedido`, `sku`, `quantidade`, `custo_unitario_brl` |
 | `usuarios` | Acesso | `email`, `senha_hash`, `perfil`, `ativo`, `tentativas_falhas`, `bloqueado_ate`, `deve_trocar_senha`, `versao_token` |
 | `auditoria` | Quem alterou o quê | `data_hora`, `usuario`, `acao`, `entidade`, `chave`, `antes`, `depois` (JSON), `ip`, `servico` |
+| `produto_imagens` | Foto de cada produto | `sku` (PK, apaga junto com o produto), `imagem` e `miniatura` (WebP em base64), `largura`, `altura`, `versao` |
 | `conversas`, `mensagens_ia` | Histórico do Smart AI por usuário | título, contexto, pergunta, resposta |
 
 Visões: `vw_alertas_estoque` (itens abaixo do mínimo com sugestão de compra) e `vw_dashboard_kpis`.

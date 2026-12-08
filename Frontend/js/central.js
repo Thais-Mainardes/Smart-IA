@@ -64,7 +64,9 @@
             <div class="cmdk-grupo">${F.escapeHtml(g.grupo)}</div>
             ${g.itens.map(item => {
                 const i = indice++;
-                return `<a class="cmdk-item${i === selecionado ? " is-selected" : ""}" href="${F.escapeHtml(item.url)}" role="option" data-i="${i}">
+                const miniatura = item.sku ? F.thumb({ sku: item.sku, categoria: item.categoria, image: item.imagem }, "xs") : "";
+                return `<a class="cmdk-item${i === selecionado ? " is-selected" : ""}${miniatura ? " has-thumb" : ""}" href="${F.escapeHtml(item.url)}" role="option" data-i="${i}">
+                    ${miniatura}
                     <strong>${F.escapeHtml(item.titulo)}</strong>
                     <small>${F.escapeHtml(item.detalhe || "")}</small>
                 </a>`;

@@ -127,11 +127,33 @@ def _m003(conexao):
     """
 
 
+# ---------- 004: fotos dos produtos ----------
+# Guardadas no próprio banco (base64), para funcionar igual no SQLite, no PostgreSQL,
+# no Docker e na demonstração online, sem depender de uma pasta de arquivos.
+
+def _m004(conexao):
+    d = conexao.dialeto
+    return f"""
+    CREATE TABLE IF NOT EXISTS produto_imagens (
+        sku VARCHAR(15) PRIMARY KEY REFERENCES produtos(sku) ON DELETE CASCADE,
+        tipo VARCHAR(30) NOT NULL,
+        imagem {_texto_longo(d)} NOT NULL,
+        miniatura {_texto_longo(d)} NOT NULL,
+        largura INTEGER NOT NULL,
+        altura INTEGER NOT NULL,
+        versao INTEGER NOT NULL DEFAULT 1,
+        atualizado_em TIMESTAMP NOT NULL,
+        atualizado_por VARCHAR(100)
+    );
+    """
+
+
 # versão, descrição, gerador do SQL, tabela que indica que a migration já existe (baseline)
 MIGRACOES = [
     ("001", "estrutura e carga inicial", _m001, "produtos"),
     ("002", "usuarios e pedidos de compra", _m002, "pedidos_compra"),
     ("003", "auditoria, seguranca do login e conversas da IA", _m003, "auditoria"),
+    ("004", "fotos dos produtos", _m004, "produto_imagens"),
 ]
 
 

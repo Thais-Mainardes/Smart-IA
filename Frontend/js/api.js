@@ -271,8 +271,9 @@
     }
 
     function fromRaw(raw) {
+        Object.assign(imageVersions, raw.imagens || {});
         return {
-            products: (raw.produtos || []).map(toProduct),
+            products: (raw.produtos || []).map(p => ({ ...toProduct(p), image: imageVersions[p.sku] || 0 })),
             suppliers: (raw.fornecedores || []).map(toSupplier),
             movements: (raw.movimentacoes || []).map(toMovement)
         };
@@ -364,6 +365,14 @@
         createOrder: data => send("POST", "/api/pedidos", data),
         orderAction: (id, action) => send("POST", `/api/pedidos/${encodeURIComponent(id)}/${action}`, {}),
         reports: () => request("/api/relatorios"),
+        uploadImage: (sku, arquivo) => {
+            const dados = new FormData();
+            dados.append("imagem", arquivo);
+            return request(`/api/imagens/produtos/${encodeURIComponent(sku)}`, { method: "PUT", body: dados })
+                .then(r => { imageVersions[sku] = r.versao; return r; });
+        },
+        removeImage: sku => request(`/api/imagens/produtos/${encodeURIComponent(sku)}`, { method: "DELETE" })
+            .then(r => { delete imageVersions[sku]; return r; }),
         supplierPanel: id => request(`/api/painel/fornecedores/${encodeURIComponent(id)}`),
         importProducts: (arquivo, confirmar) => {
             const dados = new FormData();
@@ -371,6 +380,48 @@
             return request(`/api/planilhas/produtos${confirmar ? "?confirmar=1" : ""}`, { method: "POST", body: dados });
         }
     };
+
+    // =========================================
+    // FOTOS DOS PRODUTOS
+    // =========================================
+
+    const imageVersions = {};   // { sku: versão } vem junto com /api/dados
+
+    function imageUrl(sku, version, mini) {
+        return `${API_URL}/api/imagens/produtos/${encodeURIComponent(sku)}?${mini ? "tam=mini&" : ""}v=${version}`;
+    }
+
+    // Ícone por categoria (quando o produto não tem foto)
+    const CATEGORY_ICONS = [
+        [/eletr|hardware|perif|ti\b/i, '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/>'],
+        [/rede|conect/i, '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>'],
+        [/embalag|log[ií]st/i, '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'],
+        [/escrit|papel|office/i, '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>'],
+        [/mobili/i, '<path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 10h16v5H4z"/><path d="M6 15v5M18 15v5"/>'],
+        [/ferrament|manuten/i, '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'],
+        [/higien|limpez/i, '<path d="M9 3h6v4H9z"/><path d="M8 7h8l1 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9z"/><path d="M15 3l3-1"/>'],
+        [/epi|segur/i, '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/>']
+    ];
+
+    function categoryHue(category) {
+        let h = 0;
+        for (const ch of String(category || "")) h = (h * 31 + ch.charCodeAt(0)) % 360;
+        return h;
+    }
+
+    // Miniatura: foto quando houver; senão, ícone da categoria em cor própria
+    function thumb(product, size = "sm") {
+        const sku = product.code || product.sku;
+        const category = product.category || product.categoria || "";
+        const name = product.name || product.produto || "";
+        const version = product.image ?? imageVersions[sku];
+        if (version) {
+            return `<span class="thumb thumb-${size}"><img src="${imageUrl(sku, version, size !== "lg")}" alt="" loading="lazy" decoding="async"></span>`;
+        }
+        const icon = (CATEGORY_ICONS.find(([re]) => re.test(category)) || [null, CATEGORY_ICONS[2][1]])[1];
+        return `<span class="thumb thumb-${size} thumb-empty" style="--h:${categoryHue(category)}" title="${escapeHtml(category)}" aria-hidden="true">` +
+            `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>`;
+    }
 
     // Linha de "nada por aqui" com orientação do que fazer
     function emptyRow(colspan, titulo, texto = "", acao = "") {
@@ -424,6 +475,8 @@
     }
 
     window.SmartFormat = {
+        thumb,
+        imageUrl,
         chartDefaults,
         emptyRow,
         LIMPAR,

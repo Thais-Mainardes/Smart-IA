@@ -1380,3 +1380,117 @@ th[aria-sort="descending"] .th-sort i::before { content: "↓"; }
     height: 34px; padding: 0 14px; border: 0; border-radius: 8px;
     background: var(--dash-action); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
 }
+
+
+/* =========================================================
+   FOTOS DOS PRODUTOS
+   Foto quando houver; senão, ícone da categoria com cor própria
+   (a cor sai do nome da categoria: --h é o tom, 0–360).
+   ========================================================= */
+
+.thumb {
+    --lado: 40px;
+    flex: none;
+    position: relative;
+    display: grid; place-items: center;
+    width: var(--lado); height: var(--lado);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--dash-grid-line);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dash-text) 8%, transparent);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-xs { --lado: 28px; border-radius: 6px; }
+.thumb-sm { --lado: 40px; }
+.thumb-lg { --lado: 96px; border-radius: 12px; }
+.thumb-xl { --lado: 100%; aspect-ratio: 1; height: auto; border-radius: 14px; }
+
+.thumb-empty {
+    background: hsl(var(--h) 70% 95%);
+    color: hsl(var(--h) 45% 42%);
+    box-shadow: inset 0 0 0 1px hsl(var(--h) 50% 88%);
+}
+.thumb-empty svg { width: 52%; height: 52%; }
+[data-theme="dark"] .thumb-empty {
+    background: hsl(var(--h) 35% 18%);
+    color: hsl(var(--h) 70% 72%);
+    box-shadow: inset 0 0 0 1px hsl(var(--h) 30% 26%);
+}
+
+/* Lista de produtos: miniatura ao lado do nome */
+.cell-thumb { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cell-thumb > div { min-width: 0; }
+.cell-thumb > a { flex: none; line-height: 0; border-radius: 8px; }
+.cell-thumb > a:hover .thumb { box-shadow: 0 0 0 2px var(--dash-accent); }
+
+/* Busca: miniatura à esquerda */
+.cmdk-item.has-thumb { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; column-gap: 12px; }
+
+/* Detalhe do produto: foto | informações | estoque */
+.page-main .product-overview.has-photo { grid-template-columns: minmax(180px, 240px) 2fr 1fr; align-items: start; }
+.product-photo-card { margin: 0; display: grid; gap: 10px; position: relative; }
+.photo-frame {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--dash-grid-line);
+    box-shadow: inset 0 0 0 1px var(--dash-panel-border);
+}
+.photo-frame > img { width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; }
+.photo-frame > .thumb-xl { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+.photo-frame > .thumb-xl svg { width: 34%; height: 34%; }
+.photo-hint {
+    position: absolute; inset: auto 0 14px; text-align: center;
+    font-size: 12px; line-height: 16px; color: var(--dash-muted);
+}
+.product-photo-card.is-empty .photo-frame[role="button"] { cursor: pointer; }
+.product-photo-card.is-empty .photo-frame[role="button"]:hover,
+.product-photo-card.is-dragging .photo-frame {
+    box-shadow: inset 0 0 0 2px var(--dash-accent);
+}
+.product-photo-card.is-dragging .photo-frame::after {
+    content: "Solte para enviar"; position: absolute; inset: 0;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--dash-accent) 14%, transparent);
+    color: var(--dash-accent); font-weight: 600;
+}
+.product-photo-card.is-busy .photo-frame { opacity: .55; }
+.photo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.photo-actions label { cursor: pointer; }
+.photo-status { margin: 0; font-size: 12px; color: var(--dash-muted); }
+
+/* Formulário: prévia + botão */
+.photo-field { display: flex; align-items: center; gap: 16px; }
+.photo-field-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.photo-pick { cursor: pointer; }
+.modal .photo-field .link-button { height: auto; padding: 0; border: 0; background: none; color: #dc2626; font-size: 13px; }
+
+@media (max-width: 1100px) {
+    .page-main .product-overview.has-photo { grid-template-columns: 180px 1fr; }
+    .page-main .product-overview.has-photo .product-stock-card { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+}
+@media (max-width: 700px) {
+    .page-main .product-overview.has-photo { grid-template-columns: 1fr; gap: 20px; }
+    .product-photo-card { max-width: 320px; width: 100%; justify-self: center; }
+    .data-table td.cell-main .cell-thumb { gap: 12px; }
+    .data-table td.cell-main .thumb { --lado: 48px; }
+}
+/* Os botões de foto são <label> (abrem o seletor de arquivo): mesmo desenho dos botões */
+.photo-pick,
+.photo-actions label {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 34px; padding: 0 12px;
+    border: 1px solid var(--dash-panel-border); border-radius: var(--raio);
+    background: var(--dash-panel); color: var(--dash-text);
+    font-size: 13px; font-weight: 500; line-height: 1;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    cursor: pointer;
+}
+.photo-pick:hover,
+.photo-actions label:hover { background: var(--dash-hover); }
+.photo-pick:focus-within,
+.photo-actions label:focus-within { outline: 2px solid var(--dash-accent); outline-offset: 2px; }
+.photo-actions .btn-sm { height: 34px; }
+.product-photo-card:not(.is-empty) .photo-frame { background: #fff; }
+.file-oculto { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }

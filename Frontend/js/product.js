@@ -32,6 +32,95 @@
     field("product-status").innerHTML = F.statusBadge(product.status);
 
 
+    // ---------- Foto ----------
+
+    const photoBox = field("product-photo");
+    const podeEditar = data.online && window.SmartSession && SmartSession.isAdmin;
+
+    function renderPhoto(mensagem = "") {
+        const temFoto = !!product.image;
+        photoBox.classList.toggle("is-empty", !temFoto);
+        photoBox.innerHTML = `
+            <div class="photo-frame" ${podeEditar ? 'tabindex="0" role="button" aria-label="Enviar foto do produto"' : ""}>
+                ${temFoto
+                    ? `<img src="${F.imageUrl(product.code, product.image)}" alt="Foto de ${F.escapeHtml(product.name)}">`
+                    : F.thumb(product, "xl")}
+                ${podeEditar && !temFoto ? '<span class="photo-hint">Arraste uma foto aqui<br>ou clique para escolher</span>' : ""}
+            </div>
+            ${podeEditar ? `
+                <figcaption class="photo-actions">
+                    <label class="btn-secondary btn-sm">${temFoto ? "Trocar foto" : "Enviar foto"}
+                        <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="file-oculto" data-photo-input>
+                    </label>
+                    ${temFoto ? '<button type="button" class="btn-secondary btn-sm" data-photo-remove>Remover</button>' : ""}
+                </figcaption>` : ""}
+            ${mensagem ? `<p class="photo-status" role="status">${mensagem}</p>` : ""}`;
+    }
+
+    async function enviarFoto(arquivo) {
+        if (!arquivo) return;
+        if (!arquivo.type.startsWith("image/")) {
+            renderPhoto("Escolha um arquivo de imagem (JPG, PNG ou WebP).");
+            return;
+        }
+        renderPhoto("Enviando…");
+        photoBox.classList.add("is-busy");
+        try {
+            const r = await SmartAPI.uploadImage(product.code, arquivo);
+            product.image = r.versao;
+            renderPhoto();
+        } catch (error) {
+            renderPhoto(F.escapeHtml(error.message));
+        } finally {
+            photoBox.classList.remove("is-busy");
+        }
+    }
+
+    if (podeEditar) {
+        photoBox.addEventListener("change", e => {
+            if (e.target.matches("[data-photo-input]")) enviarFoto(e.target.files[0]);
+        });
+        photoBox.addEventListener("click", async e => {
+            if (e.target.closest("[data-photo-remove]")) {
+                if (!confirm("Remover a foto deste produto?")) return;
+                try {
+                    await SmartAPI.removeImage(product.code);
+                    product.image = 0;
+                    renderPhoto();
+                } catch (error) {
+                    renderPhoto(F.escapeHtml(error.message));
+                }
+                return;
+            }
+            if (e.target.closest(".photo-frame") && !product.image) {
+                photoBox.querySelector("[data-photo-input]").click();
+            }
+        });
+        photoBox.addEventListener("keydown", e => {
+            if ((e.key === "Enter" || e.key === " ") && e.target.matches(".photo-frame")) {
+                e.preventDefault();
+                photoBox.querySelector("[data-photo-input]").click();
+            }
+        });
+        ["dragenter", "dragover"].forEach(tipo => photoBox.addEventListener(tipo, e => {
+            e.preventDefault();
+            photoBox.classList.add("is-dragging");
+        }));
+        ["dragleave", "drop"].forEach(tipo => photoBox.addEventListener(tipo, e => {
+            e.preventDefault();
+            photoBox.classList.remove("is-dragging");
+        }));
+        photoBox.addEventListener("drop", e => enviarFoto(e.dataTransfer.files[0]));
+        // Colar uma imagem (Ctrl + V) também envia
+        document.addEventListener("paste", e => {
+            const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+            if (item) enviarFoto(item.getAsFile());
+        });
+    }
+
+    renderPhoto();
+
+
     // ---------- Informações ----------
 
     const margin = product.price ? ((product.price - product.cost) / product.price) * 100 : 0;

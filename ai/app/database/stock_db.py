@@ -386,6 +386,7 @@ def excluir_produto(conexao, sku):
                 409
             )
 
+        conexao.execute("DELETE FROM produto_imagens WHERE sku = ?", (sku,))
         conexao.execute("DELETE FROM produtos WHERE sku = ?", (sku,))
         auditoria.registrar(conexao, "excluir", "produto", sku,
                             antes={k: excluido[k] for k in ("produto", "categoria", "estoque_atual", "custo_unitario_brl")})

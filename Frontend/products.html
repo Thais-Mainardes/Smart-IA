@@ -139,6 +139,11 @@
             <form id="product-form" class="form" novalidate>
                 <div class="form-grid">
                     <div class="field span-2">
+                        <label for="product-photo-input">Foto</label>
+                        <div class="photo-field"><div class="photo-preview" id="product-photo-preview"></div><div class="photo-field-actions"><label class="btn-secondary photo-pick">Escolher foto<input type="file" id="product-photo-input" accept="image/jpeg,image/png,image/webp,image/gif" class="file-oculto"></label><button type="button" class="link-button" id="product-photo-clear" hidden>Remover foto</button></div></div>
+                        <span class="field-hint">JPG, PNG ou WebP até 8 MB. No celular, dá para tirar a foto na hora.</span>
+                    </div>
+                    <div class="field span-2">
                         <label for="product-name">Nome do produto</label>
                         <input type="text" id="product-name" maxlength="150" required>
                     </div>

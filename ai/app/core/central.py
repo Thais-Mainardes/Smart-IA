@@ -5,6 +5,7 @@
 from datetime import datetime, timedelta
 
 from app.core import ai_tools, nlp
+from app.database import imagens
 
 TELAS = [
     ("Dashboard", "index.html", "Indicadores, matriz de saídas e insights"),
@@ -57,9 +58,11 @@ def buscar(conexao, termo, usuario, limite=6):
             skus, _ = nlp.encontrar_produtos(termo, f.produtos)
             produtos = [f.por_sku[s] for s in skus]
         status = {"low": "Crítico", "warning": "Estoque baixo"}
+        fotos = imagens.versoes(conexao)
         grupos.append(("Produtos", [{
             "titulo": p["produto"], "detalhe": f"{p['sku']} · {p['estoque_atual']} {p['unidade']} · {status.get(p['status'], 'Normal')}",
-            "url": f"product.html?code={p['sku']}"} for p in produtos[:limite]]))
+            "url": f"product.html?code={p['sku']}",
+            "sku": p["sku"], "categoria": p["categoria"], "imagem": fotos.get(p["sku"], 0)} for p in produtos[:limite]]))
 
         fornecedores = [x for x in f.fornecedores if casa(x["id_fornecedor"], x["razao_social"], x["cidade_uf"], x["cnpj"])]
         grupos.append(("Fornecedores", [{

@@ -39,6 +39,7 @@ LGPD, observabilidade, testes automatizados e CI.
 | 📊 **Planilhas** | Exporta o catálogo para Excel, edita e importa de volta com validação linha a linha |
 | 🏭 **Painel do fornecedor** | Entregas no prazo, prazo real × cadastrado, produtos e pedidos |
 | 🔐 **Pronto para empresa** | JWT, perfis, bloqueio de senha, auditoria, LGPD, Swagger, Prometheus/Grafana, backup |
+| 🖼️ **Fotos dos produtos** | Envio pelo detalhe ou cadastro (arrastar, colar ou câmera do celular), convertidas para WebP; sem foto, ícone da categoria |
 | 📱 **Celular de verdade** | Menu inferior, tabelas que viram cartões, filtros recolhidos e Smart AI em tela cheia |
 | 🧩 **3 linguagens** | Python (Flask), Java (Spring Boot) e C# (ASP.NET Core) atrás de um gateway Nginx |
 
@@ -131,6 +132,7 @@ flowchart LR
 - **Busca global** (`Ctrl + K` ou `/`) e **central de notificações** (sininho no menu)
 - **Importação e exportação de produtos** em Excel/CSV, com prévia e relatório de erros (nada é gravado se houver erro)
 - **Painel do fornecedor** com entregas no prazo e prazo real de entrega
+- **Fotos dos produtos**: na lista, no detalhe, no cadastro e na busca; o servidor corrige a rotação, tira os metadados (GPS) e gera foto e miniatura em WebP
 - **Para hoje** no topo do dashboard: o que comprar, quanto dinheiro está parado e quais entregas atrasaram
 - **Tabelas** com ordenação por coluna (fica salva), cabeçalho fixo e telas vazias que dizem o que fazer
 - **Celular**: menu inferior, tabelas em cartões, filtros recolhidos, modais que sobem de baixo
@@ -345,6 +347,9 @@ As respostas vêm com tabelas, **sugestões de próxima pergunta** e **botões d
 | GET | `/api/relatorios/exportar.xlsx` · `.pdf` | Relatório completo em Excel ou PDF |
 | GET | `/api/busca?q=` | Busca global: produtos, fornecedores, pedidos, ações e telas |
 | GET | `/api/notificacoes` | Avisos do momento (cada um com id estável) |
+| GET | `/api/imagens/produtos` | `{sku: versão}` dos produtos com foto |
+| GET | `/api/imagens/produtos/<sku>` | Foto em WebP (`?tam=mini` = miniatura 200 px). Sem login, para funcionar em `<img>`; com `?v=` fica em cache |
+| PUT · DELETE | `/api/imagens/produtos/<sku>` | Envia/troca (multipart, campo `imagem`, até 8 MB) ou remove a foto (admin) |
 | GET | `/api/painel/hoje` | Topo do dashboard: o que comprar até hoje, dinheiro parado e entregas atrasadas |
 | GET | `/api/painel/fornecedores/<id>` | Painel do fornecedor: produtos, pedidos, prazo real, entregas no prazo |
 | GET | `/api/planilhas/produtos.xlsx` · `/api/planilhas/produtos/modelo.xlsx` | Catálogo em Excel · planilha modelo |

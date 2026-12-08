@@ -3,6 +3,15 @@
 Mudanças relevantes do projeto. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.2.0] — 2026-12-08
+
+### Adicionado
+- **Fotos dos produtos**: envio pela página do produto (botão, arrastar e soltar ou Ctrl + V) e pelo cadastro; no celular dá para tirar a foto na hora.
+- O servidor valida a imagem, corrige a rotação de fotos de celular, remove metadados (GPS) e gera foto (até 900 px) e miniatura (200 px) em WebP.
+- Fotos guardadas no banco (migration 004, tabela `produto_imagens`), iguais no SQLite, PostgreSQL, Docker e demonstração.
+- Miniaturas na lista de produtos e na busca Ctrl + K; produto sem foto mostra o ícone da categoria com cor própria.
+- Rotas `GET/PUT/DELETE /api/imagens/produtos/<sku>` com cache por versão e auditoria.
+
 ## [2.1.0] — 2026-12-08
 
 ### Adicionado

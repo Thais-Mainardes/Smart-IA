@@ -89,8 +89,13 @@
             ? view.items.map(p => `
                 <tr>
                     <td class="cell-main">
-                        <a class="product-link" href="product.html?code=${encodeURIComponent(p.code)}">${F.escapeHtml(p.name)}</a>
-                        <small class="block muted">${p.code} · ${F.escapeHtml(p.category)}</small>
+                        <div class="cell-thumb">
+                            <a href="product.html?code=${encodeURIComponent(p.code)}" tabindex="-1" aria-hidden="true">${F.thumb(p)}</a>
+                            <div>
+                                <a class="product-link" href="product.html?code=${encodeURIComponent(p.code)}">${F.escapeHtml(p.name)}</a>
+                                <small class="block muted">${p.code} · ${F.escapeHtml(p.category)}</small>
+                            </div>
+                        </div>
                     </td>
                     <td><a class="muted-link" href="fornecedor.html?id=${encodeURIComponent(p.supplierId)}">${F.escapeHtml(p.supplier)}</a></td>
                     <td class="num"><strong>${F.number(p.stock)}</strong> <small class="muted">${p.unit}</small></td>
@@ -212,6 +217,58 @@
         if (atalho.has("importar")) setTimeout(() => document.getElementById("import-products").click(), 0);
     }
 
+    // ---------- Foto no formulário ----------
+
+    const photo = { file: null, remove: false };
+    const photoInput = field("product-photo-input");
+    const photoPreview = field("product-photo-preview");
+    const photoClear = field("product-photo-clear");
+    let previewUrl = null;
+
+    function showPhoto(product) {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        if (photo.file) {
+            previewUrl = URL.createObjectURL(photo.file);
+            photoPreview.innerHTML = `<span class="thumb thumb-lg"><img src="${previewUrl}" alt="Prévia da foto"></span>`;
+        } else {
+            const base = product && !photo.remove ? product : { category: field("product-category").value, image: 0 };
+            photoPreview.innerHTML = F.thumb(base, "lg");
+        }
+        const temFoto = !!photo.file || (product && product.image && !photo.remove);
+        photoClear.hidden = !temFoto;
+        photoInput.closest("label").firstChild.textContent = temFoto ? "Trocar foto" : "Escolher foto";
+    }
+
+    function resetPhoto(product) {
+        photo.file = null;
+        photo.remove = false;
+        photoInput.value = "";
+        showPhoto(product);
+    }
+
+    photoInput.addEventListener("change", () => {
+        const file = photoInput.files[0];
+        if (!file) return;
+        if (file.size > 8 * 1024 * 1024) {
+            ui.showError("A foto passa de 8 MB. Use uma imagem menor.");
+            photoInput.value = "";
+            return;
+        }
+        photo.file = file;
+        photo.remove = false;
+        showPhoto(editing);
+    });
+
+    photoClear.addEventListener("click", () => {
+        photo.file = null;
+        photo.remove = !!(editing && editing.image);
+        photoInput.value = "";
+        showPhoto(editing);
+    });
+
+    field("product-category").addEventListener("input", () => { if (!photo.file && !(editing && editing.image)) showPhoto(editing); });
+
     document.getElementById("add-product").addEventListener("click", event => {
         if (!requireOnline()) {
             return;
@@ -220,6 +277,7 @@
         ui.setTitle("Novo produto");
         ui.open(event.currentTarget);
         field("product-stock").value = 0;
+        resetPhoto(null);
     });
 
     list.addEventListener("click", async event => {
@@ -241,6 +299,7 @@
             field("product-maximum").value = p.maximumStock;
             field("product-cost").value = p.cost;
             field("product-price").value = p.price;
+            resetPhoto(p);
         }
 
         if (deleteCode && requireOnline()) {
@@ -282,6 +341,20 @@
                 ? await SmartAPI.updateProduct(editing.code, payload)
                 : await SmartAPI.createProduct(payload);
 
+            // Foto: enviada depois do produto salvo (o SKU novo só existe agora)
+            saved.image = editing ? editing.image : 0;
+            let photoError = null;
+            try {
+                if (photo.file) {
+                    saved.image = (await SmartAPI.uploadImage(saved.code, photo.file)).versao;
+                } else if (photo.remove) {
+                    await SmartAPI.removeImage(saved.code);
+                    saved.image = 0;
+                }
+            } catch (error) {
+                photoError = error.message;
+            }
+
             data.products = editing
                 ? data.products.map(p => (p.code === saved.code ? saved : p))
                 : [...data.products, saved];
@@ -289,7 +362,11 @@
             ui.close();
             fillOptions();
             render();
-            CrudUI.toast(editing ? `${saved.name} atualizado.` : `${saved.name} cadastrado como ${saved.code}.`);
+            if (photoError) {
+                CrudUI.toast(`${saved.name} salvo, mas a foto não: ${photoError}`, "error");
+            } else {
+                CrudUI.toast(editing ? `${saved.name} atualizado.` : `${saved.name} cadastrado como ${saved.code}.`);
+            }
         } catch (error) {
             ui.showError(error.message);
         }
