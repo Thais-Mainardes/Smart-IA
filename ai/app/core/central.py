@@ -24,6 +24,7 @@ ACOES = [
     ("Importar produtos de planilha", "products.html?importar=1", "Excel ou CSV", "admin"),
     ("Gerar pedidos sugeridos", "compras.html", "Comprar o que atingiu o ponto de pedido", "admin"),
     ("Exportar relatório em PDF", "relatorios.html", "Curva ABC, giro e estoque parado", None),
+    ("Ver o tour do sistema", "index.html?tour=1", "Os 4 recursos principais em 30 segundos", None),
 ]
 
 
@@ -128,6 +129,49 @@ def notificacoes(conexao, usuario):
     ordem = {"critico": 0, "alerta": 1, "info": 2}
     avisos.sort(key=lambda a: (ordem[a["nivel"]], a["data"]), reverse=False)
     return avisos
+
+
+# ---------- Para hoje (topo do dashboard) ----------
+
+def hoje(conexao):
+    """Os três números que pedem ação: o que comprar, o que está parado e o que está atrasado."""
+    f = ai_tools.Ferramentas(conexao)
+    data = f.hoje.isoformat()
+    resumo = f.resumo_geral()
+    agora = datetime.now()
+
+    urgentes = [i for i in f.previsao["itens"]
+                if i["quantidade_sugerida"] and i["comprar_ate"] and i["comprar_ate"] <= data]
+    atrasados, andamento = [], []
+    for p in f.pedidos:
+        if p["status"] in ("Aberto", "Enviado"):
+            andamento.append(p)
+        if p["status"] == "Enviado" and p.get("enviado_em") and p.get("lead_time_dias"):
+            if _dia(p["enviado_em"]) + timedelta(days=int(p["lead_time_dias"])) < agora:
+                atrasados.append(p)
+
+    valor_total = resumo["valor_estoque_brl"] or 1
+    return {
+        "data_referencia": data,
+        "comprar": {
+            "itens": len(urgentes),
+            "custo_brl": round(sum(i["custo_sugerido_brl"] for i in urgentes), 2),
+            "sem_estoque": resumo["sem_estoque"],
+            "fornecedores": len({i["id_fornecedor"] for i in urgentes}),
+            "itens_total": resumo["itens_a_comprar"],
+            "custo_total_brl": resumo["custo_compras_brl"],
+        },
+        "parado": {
+            "valor_brl": resumo["valor_parado_brl"],
+            "percentual": round(100 * resumo["valor_parado_brl"] / valor_total, 1),
+            "produtos": resumo["produtos_parados"],
+        },
+        "entregas": {
+            "atrasadas": len(atrasados),
+            "em_andamento": len(andamento),
+            "valor_em_andamento_brl": round(sum(p["total_brl"] for p in andamento), 2),
+        },
+    }
 
 
 # ---------- Painel do fornecedor ----------

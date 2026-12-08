@@ -68,8 +68,18 @@
 
     // ---------- Tabela ----------
 
+    const STATUS_ORDEM = { low: 0, warning: 1, normal: 2 };
+    const ordem = CrudUI.sortable(list.closest("table"), {
+        0: p => p.name,
+        1: p => p.supplier,
+        2: p => p.stock,
+        3: p => p.minimumStock,
+        4: p => p.maximumStock,
+        5: p => STATUS_ORDEM[p.status] ?? 3
+    }, () => { page = 1; render(); }, "produtos");
+
     function render() {
-        const rows = filtered();
+        const rows = ordem.apply(filtered());
         const view = CrudUI.paginate(rows, page, PAGE_SIZE);
         page = view.page;
 
@@ -95,7 +105,7 @@
                     </td>
                 </tr>
             `).join("")
-            : '<tr class="empty-row"><td colspan="7">Nenhum produto encontrado com esses filtros.</td></tr>';
+            : F.emptyRow(7, "Nenhum produto encontrado", "Busque pelo nome, SKU ou categoria.", F.LIMPAR);
 
         CrudUI.renderPager(pager, page, view.pages, next => {
             page = next;

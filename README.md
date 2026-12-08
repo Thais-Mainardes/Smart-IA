@@ -39,6 +39,7 @@ LGPD, observabilidade, testes automatizados e CI.
 | 📊 **Planilhas** | Exporta o catálogo para Excel, edita e importa de volta com validação linha a linha |
 | 🏭 **Painel do fornecedor** | Entregas no prazo, prazo real × cadastrado, produtos e pedidos |
 | 🔐 **Pronto para empresa** | JWT, perfis, bloqueio de senha, auditoria, LGPD, Swagger, Prometheus/Grafana, backup |
+| 📱 **Celular de verdade** | Menu inferior, tabelas que viram cartões, filtros recolhidos e Smart AI em tela cheia |
 | 🧩 **3 linguagens** | Python (Flask), Java (Spring Boot) e C# (ASP.NET Core) atrás de um gateway Nginx |
 
 ## Telas
@@ -52,6 +53,12 @@ LGPD, observabilidade, testes automatizados e CI.
 | ![Fornecedor](Docs/imagens/fornecedor.png) | ![Relatórios](Docs/imagens/relatorios.png) |
 | **Produtos, importação e exportação** | **Tema escuro** |
 | ![Produtos](Docs/imagens/produtos.png) | ![Tema escuro](Docs/imagens/dashboard-escuro.png) |
+
+### No celular
+
+Menu inferior com os atalhos do dia a dia, tabelas em cartões e movimentação em dois toques.
+
+![Smart Stock Manager no celular](Docs/imagens/celular.png)
 
 ## Demonstração online
 
@@ -124,6 +131,10 @@ flowchart LR
 - **Busca global** (`Ctrl + K` ou `/`) e **central de notificações** (sininho no menu)
 - **Importação e exportação de produtos** em Excel/CSV, com prévia e relatório de erros (nada é gravado se houver erro)
 - **Painel do fornecedor** com entregas no prazo e prazo real de entrega
+- **Para hoje** no topo do dashboard: o que comprar, quanto dinheiro está parado e quais entregas atrasaram
+- **Tabelas** com ordenação por coluna (fica salva), cabeçalho fixo e telas vazias que dizem o que fazer
+- **Celular**: menu inferior, tabelas em cartões, filtros recolhidos, modais que sobem de baixo
+- **Tour de primeiro acesso** (4 passos) e acessibilidade: foco visível, "pular para o conteúdo", movimento reduzido
 
 ## Perfis de acesso
 
@@ -334,6 +345,7 @@ As respostas vêm com tabelas, **sugestões de próxima pergunta** e **botões d
 | GET | `/api/relatorios/exportar.xlsx` · `.pdf` | Relatório completo em Excel ou PDF |
 | GET | `/api/busca?q=` | Busca global: produtos, fornecedores, pedidos, ações e telas |
 | GET | `/api/notificacoes` | Avisos do momento (cada um com id estável) |
+| GET | `/api/painel/hoje` | Topo do dashboard: o que comprar até hoje, dinheiro parado e entregas atrasadas |
 | GET | `/api/painel/fornecedores/<id>` | Painel do fornecedor: produtos, pedidos, prazo real, entregas no prazo |
 | GET | `/api/planilhas/produtos.xlsx` · `/api/planilhas/produtos/modelo.xlsx` | Catálogo em Excel · planilha modelo |
 | POST | `/api/planilhas/produtos` | Importa `.xlsx`/`.csv` (campo `arquivo`); sem `?confirmar=1` só mostra a prévia (admin) |

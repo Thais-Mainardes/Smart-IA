@@ -98,3 +98,14 @@ def test_operador_nao_importa(operador):
     resposta = operador.post("/api/planilhas/produtos", data={"arquivo": (io.BytesIO(b"x"), "a.csv")},
                              content_type="multipart/form-data")
     assert resposta.status_code == 403
+
+
+def test_painel_de_hoje(cliente):
+    hoje = cliente.get("/api/painel/hoje").get_json()
+    assert hoje["comprar"]["sem_estoque"] == 4
+    assert 0 < hoje["comprar"]["itens"] <= hoje["comprar"]["itens_total"]
+    assert hoje["parado"]["produtos"] > 0 and 0 < hoje["parado"]["percentual"] < 100
+    assert hoje["entregas"] == {"atrasadas": 0, "em_andamento": 0, "valor_em_andamento_brl": 0}
+
+    cliente.post("/api/pedidos/gerar", json={"fornecedores": ["FOR-014"]})
+    assert cliente.get("/api/painel/hoje").get_json()["entregas"]["em_andamento"] == 1

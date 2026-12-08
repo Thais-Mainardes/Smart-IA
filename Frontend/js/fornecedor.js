@@ -104,7 +104,7 @@
             <td class="num">${F.money(p.valor_estoque_brl)}</td>
             <td>${F.statusBadge(STATUS[p.status] || "normal")}</td>
         </tr>`).join("")
-        : '<tr class="empty-row"><td colspan="5">Nenhum produto tem este fornecedor como padrão.</td></tr>';
+        : F.emptyRow(5, "Nenhum produto ligado a este fornecedor", "Defina o fornecedor padrão no cadastro do produto.");
 
 
     // ---------- Pedidos ----------
@@ -118,6 +118,6 @@
             <td class="num">${F.money(o.total_brl)}</td>
             <td>${o.recebido_em ? F.dateTime(o.recebido_em) : "—"}</td>
         </tr>`).join("")
-        : '<tr class="empty-row"><td colspan="6">Nenhum pedido de compra ainda.</td></tr>';
+        : F.emptyRow(6, "Nenhum pedido de compra ainda", "Os pedidos aparecem aqui quando forem gerados em Compras.");
 
 })();

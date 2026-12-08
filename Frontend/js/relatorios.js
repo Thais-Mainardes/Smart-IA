@@ -33,11 +33,7 @@
         if (charts[id]) {
             charts[id].destroy();
         }
-        Chart.defaults.color = cssVar("--dash-muted");
-        Chart.defaults.borderColor = cssVar("--dash-grid-line");
-        Chart.defaults.font.family = cssVar("--font-sans");
-        Chart.defaults.font.size = 11;
-        Chart.defaults.maintainAspectRatio = false;
+        F.chartDefaults();
         charts[id] = new Chart(el(id), config);
     }
 
@@ -215,7 +211,7 @@
                 <td class="num"><strong>${F.money(i.valor_brl)}</strong></td>
                 <td class="nowrap">${i.ultima_saida ? isoToBr(i.ultima_saida) : "nunca"}</td>
                 <td class="num">${i.dias_sem_saida ?? "—"}</td>
-            </tr>`).join("") : '<tr class="empty-row"><td colspan="6">Nenhum produto parado.</td></tr>';
+            </tr>`).join("") : F.emptyRow(6, "Nenhum produto parado", "Tudo o que tem estoque saiu nos últimos 60 dias.");
 
         CrudUI.renderPager(el("idle-pager"), idlePage, view.pages, next => {
             idlePage = next;

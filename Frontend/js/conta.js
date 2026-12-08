@@ -216,7 +216,7 @@
             `Banco em uso: ${dados.banco}. Um backup é feito automaticamente por dia enquanto o sistema está ligado; os 14 mais recentes ficam guardados.`;
         el("backups").innerHTML = dados.backups.length
             ? dados.backups.map(b => `<tr><td>${F.escapeHtml(b.arquivo)}</td><td class="nowrap">${F.dateTime(b.criado_em)}</td><td class="num">${F.number(b.tamanho_kb)} KB</td></tr>`).join("")
-            : '<tr class="empty-row"><td colspan="3">Nenhum backup ainda.</td></tr>';
+            : F.emptyRow(3, "Nenhum backup ainda", "O primeiro é feito sozinho hoje, ou clique em Fazer backup agora.");
     }
 
     el("backup-now").addEventListener("click", async event => {

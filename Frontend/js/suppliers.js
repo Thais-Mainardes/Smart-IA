@@ -20,11 +20,19 @@
     const ui = CrudUI.setupModal("supplier-modal");
     const field = id => document.getElementById(id);
 
+    const ordem = CrudUI.sortable(list.closest("table"), {
+        0: s => s.name,
+        1: s => s.contact,
+        3: s => s.city,
+        4: s => s.leadTime,
+        5: s => s.products
+    }, () => render(), "fornecedores");
+
     function render() {
         const term = CrudUI.normalize(search.value);
-        const rows = data.suppliers.filter(s =>
+        const rows = ordem.apply(data.suppliers.filter(s =>
             !term || CrudUI.normalize(`${s.name} ${s.cnpj} ${s.city} ${s.contact}`).includes(term)
-        );
+        ));
 
         count.textContent = `${F.number(rows.length)} de ${F.number(data.suppliers.length)} fornecedores`;
 
@@ -45,7 +53,7 @@
                     <td class="num">${F.number(s.products)}</td>
                 </tr>
             `).join("")
-            : '<tr class="empty-row"><td colspan="6">Nenhum fornecedor encontrado.</td></tr>';
+            : F.emptyRow(6, "Nenhum fornecedor encontrado", "Confira a grafia ou busque pelo CNPJ.", F.LIMPAR);
     }
 
     search.addEventListener("input", render);

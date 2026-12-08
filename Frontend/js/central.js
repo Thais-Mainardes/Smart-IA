@@ -269,6 +269,244 @@
         }
     });
 
-    window.SmartBusca = { abrir: abrirBusca };
+    // =========================================
+    // LAYOUT: menu do celular, tabelas em cartões e filtros
+    // =========================================
+
+    function alternarMenu(abrir) {
+        const aberto = abrir ?? !document.body.classList.contains("menu-aberto");
+        document.body.classList.toggle("menu-aberto", aberto);
+        document.querySelectorAll(".dash-tabbar [data-menu]").forEach(b => b.setAttribute("aria-expanded", String(aberto)));
+    }
+
+    document.addEventListener("click", evento => {
+        if (evento.target.closest("[data-menu]")) {
+            alternarMenu();
+            return;
+        }
+        if (document.body.classList.contains("menu-aberto") && evento.target.closest(".dash-nav a")) {
+            alternarMenu(false);
+        }
+    });
+    document.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") alternarMenu(false);
+    });
+
+    // No menu "Mais" do celular: conta, tema e sair (no computador ficam no rodapé do menu)
+    function montarExtrasDoMenu() {
+        const nav = document.querySelector(".dash-sidebar .dash-nav");
+        if (!nav || nav.querySelector(".menu-extra")) return;
+        const extra = document.createElement("div");
+        extra.className = "menu-extra";
+        extra.innerHTML = `
+            <button type="button" class="btn-secondary" data-theme-toggle-menu>Alternar tema</button>
+            <a class="btn-secondary" href="login.html">Sair</a>`;
+        extra.querySelector("[data-theme-toggle-menu]").addEventListener("click", () =>
+            document.querySelector(".dash-tools [data-theme-toggle]")?.click());
+        nav.appendChild(extra);
+    }
+
+    // Cada célula ganha o nome da coluna: no celular a linha vira um cartão com rótulos
+    function rotularTabela(tabela) {
+        const titulos = [...tabela.querySelectorAll("thead th")].map(th => th.textContent.trim());
+        if (!titulos.length) return;
+        tabela.querySelectorAll("tbody tr").forEach(linha => {
+            let coluna = 0;
+            [...linha.children].forEach(celula => {
+                if (!celula.hasAttribute("colspan") && !celula.hasAttribute("data-label")) {
+                    celula.setAttribute("data-label", titulos[coluna] || "");
+                }
+                coluna += Number(celula.getAttribute("colspan") || 1);
+            });
+        });
+    }
+
+    // Cabeçalho fixo só quando a tabela cabe sem rolagem lateral
+    function ajustarCabecalho(tabela) {
+        const caixa = tabela.closest(".table-container");
+        if (!caixa) return;
+        caixa.classList.remove("is-fixavel");
+        caixa.classList.toggle("is-fixavel", tabela.scrollWidth <= caixa.clientWidth + 1);
+    }
+
+    window.addEventListener("resize", () => document.querySelectorAll("table.data-table").forEach(ajustarCabecalho));
+
+    function observarTabelas() {
+        document.querySelectorAll("table.data-table").forEach(tabela => {
+            rotularTabela(tabela);
+            ajustarCabecalho(tabela);
+            if (tabela.dataset.observada) return;
+            tabela.dataset.observada = "1";
+            new MutationObserver(() => { rotularTabela(tabela); ajustarCabecalho(tabela); })
+                .observe(tabela, { childList: true, subtree: true });
+        });
+    }
+
+    // Filtros: no celular ficam recolhidos atrás de um botão "Filtros"
+    function prepararFiltros() {
+        document.querySelectorAll(".toolbar").forEach(barra => {
+            const extras = barra.querySelectorAll(":scope > label:not(.toolbar-search)");
+            if (!extras.length || barra.querySelector(".toolbar-toggle")) return;
+            barra.classList.add("is-recolhida");
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "btn-secondary toolbar-toggle";
+            botao.setAttribute("aria-expanded", "false");
+            botao.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Filtros';
+            const busca = barra.querySelector(".toolbar-search");
+            barra.insertBefore(botao, busca ? busca.nextSibling : barra.firstChild);
+            botao.addEventListener("click", () => {
+                const recolhida = barra.classList.toggle("is-recolhida");
+                botao.setAttribute("aria-expanded", String(!recolhida));
+            });
+            // Filtro ativo fica visível mesmo recolhido
+            const marcar = () => {
+                const ativos = [...extras].filter(l => {
+                    const campo = l.querySelector("select, input");
+                    return campo && campo.value && campo.selectedIndex !== 0;
+                }).length;
+                botao.classList.toggle("is-active", ativos > 0);
+                botao.lastChild.textContent = ativos ? `Filtros (${ativos})` : "Filtros";
+            };
+            barra.addEventListener("change", marcar);
+            marcar();
+        });
+    }
+
+    // "Limpar filtros" nas telas vazias
+    document.addEventListener("click", evento => {
+        if (!evento.target.closest("[data-limpar-filtros]")) return;
+        const tabela = evento.target.closest("table");
+        const secao = tabela?.closest("section, main") || document;
+        const barra = secao.querySelector(".toolbar") || document.querySelector(".toolbar");
+        if (!barra) return;
+        barra.querySelectorAll("input, select").forEach(campo => {
+            if (campo.tagName === "SELECT") campo.selectedIndex = 0;
+            else campo.value = "";
+            campo.dispatchEvent(new Event("input", { bubbles: true }));
+            campo.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+    });
+
+    window.addEventListener("load", () => setTimeout(() => document.body.classList.add("carregou"), 8000));
+
+    function pularParaConteudo() {
+        const alvo = document.querySelector(".page-content, .dash-hero");
+        if (!alvo || document.querySelector(".skip-link")) return;
+        alvo.id = alvo.id || "conteudo";
+        alvo.setAttribute("tabindex", "-1");
+        const link = document.createElement("a");
+        link.className = "skip-link";
+        link.href = `#${alvo.id}`;
+        link.textContent = "Pular para o conteúdo";
+        document.body.prepend(link);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        pularParaConteudo();
+        montarExtrasDoMenu();
+        observarTabelas();
+        prepararFiltros();
+    });
+    window.addEventListener("load", observarTabelas);
+
+    // =========================================
+    // TOUR DE PRIMEIRO ACESSO (4 passos, só no dashboard)
+    // =========================================
+
+    const PASSOS = [
+        { alvo: "#hoje", titulo: "Comece por aqui", texto: "O que pede ação hoje: compras no prazo, dinheiro parado e entregas. Clique em um cartão para ir direto ao assunto." },
+        { alvo: ".dash-search", titulo: "Ache qualquer coisa", texto: "Produto, fornecedor, pedido ou tela. No computador, aperte Ctrl + K de qualquer lugar." },
+        { alvo: "[data-notificacoes]", titulo: "Avisos importantes", texto: "Falta de estoque, compras e entregas atrasadas e saídas fora do padrão aparecem aqui." },
+        { alvo: ".ai-launcher", titulo: "Pergunte ao Smart AI", texto: "\"O que está acabando?\", \"quanto comprar da Nexus?\". Ele responde com os dados do sistema. Atalho: Ctrl + J." }
+    ];
+    const CHAVE_TOUR = `ssm-tour-visto-${user?.id || "copia"}`;
+
+    function visivel(el) {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden";
+    }
+
+    function iniciarTour() {
+        const passos = PASSOS.filter(p => visivel(document.querySelector(p.alvo)));
+        if (!passos.length) return;
+        let atual = 0;
+
+        const realce = document.createElement("div");
+        realce.className = "tour-realce";
+        const balao = document.createElement("div");
+        balao.className = "tour-balao";
+        balao.setAttribute("role", "dialog");
+        balao.setAttribute("aria-live", "polite");
+        document.body.append(realce, balao);
+
+        function terminar() {
+            realce.remove();
+            balao.remove();
+            window.removeEventListener("resize", mostrar);
+            try { localStorage.setItem(CHAVE_TOUR, "1"); } catch (erro) { /* sem armazenamento */ }
+        }
+
+        function mostrar() {
+            const passo = passos[atual];
+            const alvo = document.querySelector(passo.alvo);
+            alvo.scrollIntoView({ block: "nearest" });
+            const r = alvo.getBoundingClientRect();
+            const folga = 6;
+            Object.assign(realce.style, {
+                top: `${r.top - folga}px`, left: `${r.left - folga}px`,
+                width: `${r.width + folga * 2}px`, height: `${r.height + folga * 2}px`
+            });
+            balao.innerHTML = `
+                <small>${atual + 1} de ${passos.length}</small>
+                <strong>${passo.titulo}</strong>
+                <p>${passo.texto}</p>
+                <div class="tour-botoes">
+                    <button type="button" class="link-button" data-tour-pular ${atual === passos.length - 1 ? "hidden" : ""}>Pular</button><span></span>
+                    <button type="button" class="primary-button" data-tour-proximo>${atual === passos.length - 1 ? "Começar a usar" : "Próximo"}</button>
+                </div>`;
+            // Balão abaixo do alvo; se não couber, acima; sempre dentro da tela
+            const largura = Math.min(320, innerWidth - 24);
+            balao.style.width = `${largura}px`;
+            const altura = balao.offsetHeight;
+            let topo = r.bottom + 14;
+            if (topo + altura > innerHeight - 12) topo = Math.max(12, r.top - altura - 14);
+            let esquerda = Math.min(Math.max(12, r.left), innerWidth - largura - 12);
+            Object.assign(balao.style, { top: `${topo}px`, left: `${esquerda}px` });
+            balao.querySelector("[data-tour-proximo]").focus();
+        }
+
+        balao.addEventListener("click", evento => {
+            if (evento.target.closest("[data-tour-pular]")) terminar();
+            if (evento.target.closest("[data-tour-proximo]")) {
+                atual += 1;
+                atual < passos.length ? mostrar() : terminar();
+            }
+        });
+        document.addEventListener("keydown", function sair(evento) {
+            if (evento.key === "Escape" && balao.isConnected) {
+                terminar();
+                document.removeEventListener("keydown", sair);
+            }
+        });
+        window.addEventListener("resize", mostrar);
+        mostrar();
+    }
+
+    function talvezTour() {
+        const pedido = new URLSearchParams(location.search).has("tour");
+        let visto = false;
+        try { visto = !!localStorage.getItem(CHAVE_TOUR); } catch (erro) { visto = true; }
+        // Não aparece em navegador automatizado (testes), a não ser que peçam com ?tour=1
+        if (!pedido && (visto || navigator.webdriver || !servidor)) return;
+        if (!document.getElementById("hoje")) return;
+        // Espera o dashboard e o Smart AI montarem
+        setTimeout(iniciarTour, 1400);
+    }
+
+    window.addEventListener("load", talvezTour);
+
+    window.SmartBusca = { abrir: abrirBusca, tour: iniciarTour };
 
 })();

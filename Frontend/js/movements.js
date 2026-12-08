@@ -59,8 +59,18 @@
 
     // ---------- Tabela ----------
 
+    const ordem = CrudUI.sortable(list.closest("table"), {
+        0: m => m.dateTime,
+        1: m => m.product,
+        2: m => m.kind,
+        3: m => m.signedQuantity,
+        4: m => m.total,
+        5: m => m.partner,
+        6: m => m.responsible
+    }, () => { page = 1; render(); }, "movimentacoes");
+
     function render() {
-        const rows = filtered();
+        const rows = ordem.apply(filtered());
         const view = CrudUI.paginate(rows, page, PAGE_SIZE);
         page = view.page;
 
@@ -85,7 +95,7 @@
                     <td class="muted nowrap">${F.escapeHtml(m.responsible) || "—"}</td>
                 </tr>
             `).join("")
-            : '<tr class="empty-row"><td colspan="7">Nenhuma movimentação encontrada com esses filtros.</td></tr>';
+            : F.emptyRow(7, "Nenhuma movimentação encontrada", "Mude a busca ou os filtros.", F.LIMPAR);
 
         CrudUI.renderPager(pager, page, view.pages, next => {
             page = next;

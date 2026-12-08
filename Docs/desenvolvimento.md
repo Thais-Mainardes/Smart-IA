@@ -53,7 +53,8 @@ no fim, sobe o `docker compose` inteiro e testa as rotas pelo gateway.
 | Uma pergunta nova no Smart AI | `ai/app/core/nlp.py` (intenção) e `ai/app/core/ai_tools.py` (ferramenta) |
 | Mudar o banco | nova função em `ai/app/database/migracoes.py` (nunca editar uma migration já publicada) |
 | Mudar cores | variáveis `--dash-*` em `Frontend/css/shell.css` |
-| Mudar o layout | `Frontend/css/layout.css` |
+| Mudar o layout | `Frontend/css/layout.css` (celular: seção "CELULAR", até 700 px) |
+| Menu lateral / inferior | `Frontend/js/central.js` (comportamento) e o HTML do `<aside>` em cada tela |
 | Uma tela nova | copie uma página parecida, inclua `api.js`, `session.js`, `central.js` e o script da tela |
 
 Rotas novas no Python não podem começar com `/api/pedidos`, `/api/compras`, `/api/produtos`,
@@ -80,6 +81,7 @@ para os serviços Java e C#.
 | 7. Pronto para empresa | PostgreSQL + migrations, auditoria, segurança de senha, LGPD, Swagger, Prometheus/Grafana, backup |
 | 8. Produtividade | Layout limpo, busca global (Ctrl+K), notificações, importação/exportação Excel, painel do fornecedor |
 | 9. Vitrine | Modo demonstração, deploy no Render, testes e2e com Playwright, cobertura no CI |
+| 10. Layout e celular | Versão mobile completa, "Para hoje", ordenação, esqueleto de carregamento, tour, tema escuro novo |
 
 Próximas ideias: NF-e de entrada, vários depósitos, lotes e validade, custo médio, aprovação de compras,
 app React + TypeScript, leitor de código de barras no celular, infraestrutura no Azure com Terraform.

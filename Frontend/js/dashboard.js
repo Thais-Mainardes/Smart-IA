@@ -82,11 +82,7 @@
             return;
         }
 
-        Chart.defaults.color = cssVar("--dash-muted");
-        Chart.defaults.borderColor = cssVar("--dash-grid-line");
-        Chart.defaults.font.family = cssVar("--font-sans");
-        Chart.defaults.font.size = 11;
-        Chart.defaults.maintainAspectRatio = false;
+        F.chartDefaults();
         Chart.defaults.plugins.legend.display = false;
     }
 
@@ -501,9 +497,46 @@
         }
     }
 
+    // =========================================
+    // PARA HOJE: o que pede ação agora
+    // =========================================
+
+    const curto = valor => (valor >= 1e6 ? `R$ ${F.number(Math.round(valor / 1e4) / 100)} mi`
+        : valor >= 1e4 ? `R$ ${F.number(Math.round(valor / 1e3))} mil` : F.money(valor));
+
+    async function loadToday() {
+        if (!data.online) return;
+        const secao = document.getElementById("hoje");
+        secao.hidden = false;
+        try {
+            const h = await SmartAPI.request("/api/painel/hoje");
+            const set = (id, texto) => { document.getElementById(id).textContent = texto; };
+
+            set("hoje-comprar", h.comprar.itens ? `${h.comprar.itens} ${h.comprar.itens === 1 ? "item" : "itens"}` : "Em dia");
+            set("hoje-comprar-sub", h.comprar.itens
+                ? `${curto(h.comprar.custo_brl)} em ${h.comprar.fornecedores} fornecedor(es) · ${h.comprar.itens_total} no total para repor`
+                : `${h.comprar.itens_total} itens para repor nas próximas semanas`);
+            secao.querySelector(".is-critico").classList.toggle("is-ok", !h.comprar.itens);
+
+            set("hoje-parado", curto(h.parado.valor_brl));
+            set("hoje-parado-sub", `${F.number(h.parado.percentual)}% do estoque · ${h.parado.produtos} produtos sem saída há 60 dias`);
+
+            const e = h.entregas;
+            set("hoje-entregas", e.atrasadas ? `${e.atrasadas} atrasada${e.atrasadas > 1 ? "s" : ""}` : e.em_andamento ? "No prazo" : "Nenhuma");
+            set("hoje-entregas-sub", e.em_andamento
+                ? `${e.em_andamento} pedido(s) em andamento · ${curto(e.valor_em_andamento_brl)}`
+                : "Nenhum pedido aberto ou enviado");
+            const card = secao.querySelector(".is-info");
+            card.classList.toggle("is-critico-texto", e.atrasadas > 0);
+        } catch (error) {
+            secao.hidden = true;
+        }
+    }
+
     document.addEventListener("themechange", render);
 
     render();
+    loadToday();
     loadAIInsights();
 
 })();

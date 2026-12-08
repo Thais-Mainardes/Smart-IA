@@ -318,6 +318,13 @@ def listar_notificacoes():
     return jsonify(central.notificacoes(banco(), g.usuario))
 
 
+@app.get("/api/painel/hoje")
+@requer_login()
+def painel_hoje():
+    """Topo do dashboard: o que comprar, quanto está parado e quais entregas estão atrasadas."""
+    return jsonify(central.hoje(banco()))
+
+
 @app.get("/api/painel/fornecedores/<id_fornecedor>")
 @requer_login()
 def painel_fornecedor(id_fornecedor):

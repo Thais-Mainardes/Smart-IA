@@ -372,7 +372,61 @@
         }
     };
 
+    // Linha de "nada por aqui" com orientação do que fazer
+    function emptyRow(colspan, titulo, texto = "", acao = "") {
+        return `<tr class="empty-row"><td colspan="${colspan}">
+            <div class="empty-state">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+                <strong>${titulo}</strong>
+                ${texto ? `<span>${texto}</span>` : ""}
+                ${acao}
+            </div>
+        </td></tr>`;
+    }
+
+    const LIMPAR = '<button type="button" class="btn-secondary btn-sm" data-limpar-filtros>Limpar filtros</button>';
+
+    // Estilo único dos gráficos (Chart.js) em todas as telas, nos dois temas
+    function chartDefaults() {
+        if (typeof Chart === "undefined") return;
+        const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+            || getComputedStyle(document.body).getPropertyValue(name).trim();
+        const d = Chart.defaults;
+        d.color = css("--dash-muted");
+        d.borderColor = css("--dash-grid-line");
+        d.font.family = '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+        d.font.size = 12;
+        d.maintainAspectRatio = false;
+        d.animation.duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+        d.elements.line.tension = 0.3;
+        d.elements.line.borderWidth = 2;
+        d.elements.point.radius = 0;
+        d.elements.point.hoverRadius = 4;
+        d.elements.point.hitRadius = 8;
+        d.elements.bar.borderRadius = 4;
+        d.plugins.legend.labels.usePointStyle = true;
+        d.plugins.legend.labels.boxWidth = 8;
+        d.plugins.legend.labels.boxHeight = 8;
+        d.plugins.legend.labels.padding = 14;
+        const t = d.plugins.tooltip;
+        t.backgroundColor = css("--dash-panel");
+        t.titleColor = css("--dash-text");
+        t.bodyColor = css("--dash-text");
+        t.borderColor = css("--dash-panel-border");
+        t.borderWidth = 1;
+        t.padding = 10;
+        t.cornerRadius = 8;
+        t.usePointStyle = true;
+        t.boxPadding = 4;
+        t.titleFont = { weight: "600" };
+        d.interaction.mode = "index";
+        d.interaction.intersect = false;
+    }
+
     window.SmartFormat = {
+        chartDefaults,
+        emptyRow,
+        LIMPAR,
         money: value => money.format(Number(value) || 0),
         number: value => number.format(Number(value) || 0),
         date: formatDate,

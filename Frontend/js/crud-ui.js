@@ -123,6 +123,59 @@
             .toLowerCase();
     }
 
-    window.CrudUI = { setupModal, toast, paginate, renderPager, normalize };
+    // ---------- Ordenar por coluna ----------
+    // colunas: { índice da coluna: função que devolve o valor de comparação }
+    // Clicar no cabeçalho alterna crescente/decrescente; a escolha fica salva por tela.
+
+    function sortable(table, colunas, onChange, chave) {
+        const memoria = `ssm-ordem-${chave || location.pathname}`;
+        let estado = null;
+        try { estado = JSON.parse(localStorage.getItem(memoria) || "null"); } catch (erro) { estado = null; }
+
+        const titulos = [...table.querySelectorAll("thead th")];
+
+        function marcar() {
+            titulos.forEach((th, i) => {
+                if (!(i in colunas)) return;
+                const ativo = estado && estado.col === i;
+                th.setAttribute("aria-sort", ativo ? (estado.dir > 0 ? "ascending" : "descending") : "none");
+            });
+        }
+
+        titulos.forEach((th, i) => {
+            if (!(i in colunas)) return;
+            th.classList.add("is-sortable");
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "th-sort";
+            botao.innerHTML = `<span>${th.innerHTML}</span><i aria-hidden="true"></i>`;
+            th.innerHTML = "";
+            th.appendChild(botao);
+            botao.addEventListener("click", () => {
+                estado = estado && estado.col === i
+                    ? (estado.dir > 0 ? { col: i, dir: -1 } : null)   // 3º clique volta à ordem original
+                    : { col: i, dir: 1 };
+                try { localStorage.setItem(memoria, JSON.stringify(estado)); } catch (erro) { /* sem armazenamento */ }
+                marcar();
+                onChange();
+            });
+        });
+        marcar();
+
+        const comparar = new Intl.Collator("pt-BR", { numeric: true, sensitivity: "base" }).compare;
+        return {
+            apply(lista) {
+                if (!estado || !(estado.col in colunas)) return lista;
+                const valor = colunas[estado.col];
+                return [...lista].sort((a, b) => {
+                    const x = valor(a), y = valor(b);
+                    const r = typeof x === "number" && typeof y === "number" ? x - y : comparar(String(x ?? ""), String(y ?? ""));
+                    return r * estado.dir;
+                });
+            }
+        };
+    }
+
+    window.CrudUI = { setupModal, toast, paginate, renderPager, normalize, sortable };
 
 })();

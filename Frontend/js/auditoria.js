@@ -108,7 +108,7 @@
                     <td class="audit-changes">${mudancas(item)}</td>
                     <td class="muted nowrap"><small>${F.escapeHtml(item.ip || "—")}<br>${F.escapeHtml(item.servico)}</small></td>
                 </tr>`;
-        }).join("") : '<tr class="empty-row"><td colspan="7">Nenhum evento com esses filtros.</td></tr>';
+        }).join("") : F.emptyRow(7, "Nenhum evento com esses filtros", "Tente outro período ou outra ação.", F.LIMPAR);
 
         CrudUI.renderPager(el("audit-pager"), pagina, Math.max(1, Math.ceil(dados.total / POR_PAGINA)), proxima => {
             pagina = proxima;

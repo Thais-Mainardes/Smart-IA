@@ -44,38 +44,41 @@
 }
 
 [data-theme="dark"] {
-    --dash-bg: #0a1022;
-    --dash-sidebar: #0d1530;
-    --dash-hover: #141e3d;
-    --dash-panel: #121a36;
-    --dash-panel-border: #1e2a4f;
-    --dash-panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    --dash-grid-line: #1a2547;
-    --dash-text: #e8edf8;
-    --dash-muted: #8f9bbd;
-    --dash-accent: #a855f7;
-    --dash-accent-soft: #2a1d4f;
-    --dash-kpi-highlight: #c084fc;
-    --dash-action: #2563eb;
-    --dash-action-hover: #1d4ed8;
-    --dash-series-1: #3b82f6;
-    --dash-series-2: #a855f7;
+    /* Escuro de verdade: superfícies em camadas (fundo < menu < painel),
+       texto com contraste AA e o roxo da marca só nos destaques */
+    --dash-bg: #0b1020;
+    --dash-sidebar: #0f1528;
+    --dash-hover: #18203a;
+    --dash-panel: #131a2f;
+    --dash-panel-border: #232c48;
+    --dash-panel-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px rgba(0, 0, 0, 0.35);
+    --dash-grid-line: #1b233c;
+    --dash-text: #e7eaf3;
+    --dash-muted: #9aa4bf;
+    --dash-accent: #a78bfa;
+    --dash-accent-soft: rgba(167, 139, 250, 0.14);
+    --dash-kpi-highlight: #c4b5fd;
+    --dash-action: #3b82f6;
+    --dash-action-hover: #2563eb;
+    --dash-series-1: #60a5fa;
+    --dash-series-2: #a78bfa;
     --dash-series-light: #93c5fd;
-    --dash-area: rgba(59, 130, 246, 0.22);
+    --dash-area: rgba(96, 165, 250, 0.20);
     --dash-status-normal: #60a5fa;
-    --dash-status-warning: #2563eb;
-    --dash-status-low: #d946ef;
+    --dash-status-warning: #3b82f6;
+    --dash-status-low: #e879f9;
     --dash-title-bar: linear-gradient(90deg, #1e3a8a, #4c1d95);
     --dash-title-text: #ffffff;
-    --dash-cell-down: rgba(244, 63, 94, 0.30);
-    --dash-cell-up: rgba(59, 130, 246, 0.30);
-    --dash-cell-spike: rgba(250, 204, 21, 0.34);
-    --dash-cell-text: #e8edf8;
+    --dash-cell-down: rgba(244, 63, 94, 0.28);
+    --dash-cell-up: rgba(96, 165, 250, 0.26);
+    --dash-cell-spike: rgba(250, 204, 21, 0.30);
+    --dash-cell-text: #e7eaf3;
     --dash-down-text: #fb7185;
     --dash-up-text: #60a5fa;
     --dash-spike-text: #facc15;
     --dash-positive: #4ade80;
     --dash-negative: #fb923c;
+    color-scheme: dark;
 }
 
 

@@ -3,6 +3,21 @@
 Mudanças relevantes do projeto. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] — 2026-12-08
+
+### Adicionado
+- **Celular**: barra superior compacta, menu inferior (Início, Produtos, Movimentar, Compras, Mais), menu completo em tela cheia, tabelas que viram cartões com rótulos, filtros recolhidos, modais em folha e Smart AI em tela cheia.
+- **Para hoje** no dashboard: compras no prazo, dinheiro parado e entregas atrasadas (`GET /api/painel/hoje`).
+- Ordenar por coluna em Produtos, Movimentações e Fornecedores (a escolha fica salva) e cabeçalho fixo nas tabelas.
+- Carregamento com esqueleto e telas vazias com orientação e botão "Limpar filtros".
+- Tour de primeiro acesso (também pela busca: "Ver o tour do sistema").
+- Acessibilidade: foco visível, link "pular para o conteúdo", respeito a "reduzir movimento".
+- Testes e2e de layout: nenhuma tela pode passar da largura do celular.
+
+### Alterado
+- Tema escuro refeito: superfícies em camadas e contraste melhor.
+- Gráficos com o mesmo estilo em todas as telas (fontes, dicas, legendas).
+
 ## [2.0.0] — 2026-12-01
 
 ### Adicionado

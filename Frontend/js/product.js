@@ -96,6 +96,6 @@
                 <td class="muted">${F.escapeHtml(m.responsible) || "—"}</td>
             </tr>
         `).join("")
-        : '<tr class="empty-row"><td colspan="7">Nenhuma movimentação registrada.</td></tr>';
+        : F.emptyRow(7, "Nenhuma movimentação ainda", "Registre a primeira entrada deste produto.", '<a class="btn-secondary btn-sm" href="movements.html?nova=1">Nova movimentação</a>');
 
 })();

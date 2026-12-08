@@ -134,7 +134,7 @@
         const body = el("orders");
 
         if (!orders.length) {
-            body.innerHTML = '<tr class="empty-row"><td colspan="7">Nenhum pedido ainda. Gere a partir das sugestões acima.</td></tr>';
+            body.innerHTML = F.emptyRow(7, "Nenhum pedido ainda", "Gere a partir das sugestões acima: um clique por fornecedor.");
             return;
         }
 
@@ -215,7 +215,7 @@
                     <td><span class="status ${info.badge}">${info.label}</span></td>
                     <td class="num">${item.quantidade_sugerida ? `<strong>${F.number(item.quantidade_sugerida)}</strong>` : "—"}</td>
                 </tr>`;
-        }).join("") : '<tr class="empty-row"><td colspan="10">Nenhum produto nessa situação.</td></tr>';
+        }).join("") : F.emptyRow(10, "Nenhum produto nessa situação", "Bom sinal: nada para comprar com esse filtro.", F.LIMPAR);
 
         CrudUI.renderPager(el("forecast-pager"), page, view.pages, next => {
             page = next;

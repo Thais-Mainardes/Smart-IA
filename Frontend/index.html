@@ -32,7 +32,9 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar…</span><kbd>Ctrl K</kbd>
             </button>
 
-            <nav class="dash-nav" aria-label="Principal">
+            <button type="button" class="dash-icon-button dash-menu-fechar" data-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+
+            <nav class="dash-nav" id="menu-principal" aria-label="Principal">
                 <span class="dash-nav-group">Visão geral</span>
                 <a href="index.html" class="is-active" aria-current="page" title="Dashboard"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
                 <span class="dash-nav-group">Operação</span>
@@ -52,6 +54,14 @@
                 <button type="button" class="dash-icon-button" data-theme-toggle aria-label="Alternar tema"></button>
                 <a href="login.html" class="dash-icon-button" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></a>
             </div>
+
+            <nav class="dash-tabbar" aria-label="Atalhos">
+                <a href="index.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Início</span></a>
+                <a href="products.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Produtos</span></a>
+                <a href="movements.html?nova=1" class="dash-tab-acao" aria-label="Nova movimentação"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></i><span>Movimentar</span></a>
+                <a href="compras.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L22 7H6"/></svg><span>Compras</span></a>
+                <button type="button" data-menu aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>Mais</span></button>
+            </nav>
 
         </aside>
 
@@ -82,6 +92,35 @@
 
 
         <!-- =========================================
+             PARA HOJE: o que pede ação
+        ========================================== -->
+
+        <section class="hoje" id="hoje" aria-label="Para hoje" hidden>
+            <a class="hoje-card is-critico" href="compras.html" id="hoje-comprar-link">
+                <span class="hoje-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L22 7H6"/></svg></span>
+                <span class="hoje-rotulo">Comprar até hoje</span>
+                <strong class="hoje-valor" id="hoje-comprar"></strong>
+                <small class="hoje-sub" id="hoje-comprar-sub"></small>
+                <span class="hoje-acao">Ver sugestões de compra →</span>
+            </a>
+            <a class="hoje-card is-alerta" href="relatorios.html#parados">
+                <span class="hoje-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="hoje-rotulo">Dinheiro parado</span>
+                <strong class="hoje-valor" id="hoje-parado"></strong>
+                <small class="hoje-sub" id="hoje-parado-sub"></small>
+                <span class="hoje-acao">Ver estoque parado →</span>
+            </a>
+            <a class="hoje-card is-info" href="compras.html#pedidos" id="hoje-entregas-link">
+                <span class="hoje-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span>
+                <span class="hoje-rotulo">Entregas</span>
+                <strong class="hoje-valor" id="hoje-entregas"></strong>
+                <small class="hoje-sub" id="hoje-entregas-sub"></small>
+                <span class="hoje-acao">Acompanhar pedidos →</span>
+            </a>
+        </section>
+
+
+        <!-- =========================================
              KPIs
         ========================================== -->
 
@@ -89,31 +128,31 @@
 
             <article class="kpi-card is-primary">
                 <span class="kpi-label">Itens em estoque</span>
-                <strong class="kpi-value" id="kpi-stock">0</strong>
+                <strong class="kpi-value" id="kpi-stock"></strong>
                 <span class="kpi-delta" id="kpi-stock-note"></span>
             </article>
 
             <article class="kpi-card">
                 <span class="kpi-label">Entradas no mês</span>
-                <strong class="kpi-value" id="kpi-entries">0</strong>
+                <strong class="kpi-value" id="kpi-entries"></strong>
                 <span class="kpi-delta" id="kpi-entries-delta"></span>
             </article>
 
             <article class="kpi-card">
                 <span class="kpi-label">Saídas no mês</span>
-                <strong class="kpi-value" id="kpi-exits">0</strong>
+                <strong class="kpi-value" id="kpi-exits"></strong>
                 <span class="kpi-delta" id="kpi-exits-delta"></span>
             </article>
 
             <article class="kpi-card">
                 <span class="kpi-label">Valor do estoque</span>
-                <strong class="kpi-value" id="kpi-value">R$ 0</strong>
+                <strong class="kpi-value" id="kpi-value"></strong>
                 <span class="kpi-delta" id="kpi-value-note"></span>
             </article>
 
             <article class="kpi-card">
                 <span class="kpi-label">Abaixo do mínimo</span>
-                <strong class="kpi-value" id="kpi-low">0</strong>
+                <strong class="kpi-value" id="kpi-low"></strong>
                 <span class="kpi-delta" id="kpi-low-note"></span>
             </article>
 
